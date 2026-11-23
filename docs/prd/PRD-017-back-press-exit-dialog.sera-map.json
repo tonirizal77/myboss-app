@@ -1,0 +1,36 @@
+{
+  "prd": "PRD-017-back-press-exit-dialog.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "e144ae2e-fc84-4f9f-85df-9ba6c34b89a0",
+      "key": "MYB-690",
+      "name": "Tombol back konsisten dengan Android predictive back",
+      "tasks": [
+        {"id": "cf0cd805-4f2f-4afa-ab4c-427ffb1883f6", "key": "MYB-695", "title": "Analisa back tidak konsisten di Android 16 (predictive back, ShellRoute, NavigationNotification)", "deadline": "2026-11-23"},
+        {"id": "1c38462f-1df3-4dba-8091-12769e40d462", "key": "MYB-694", "title": "Back selalu ditangani Flutter lewat onNavigationNotification di main.dart", "deadline": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "50d03ba0-0a0f-4e38-b633-b3f0a51d83a8",
+      "key": "MYB-689",
+      "name": "Dialog keluar di halaman awal (Login/Register)",
+      "tasks": [
+        {"id": "03fb86cd-9795-401e-b25b-099ac0dbb0fc", "key": "MYB-693", "title": "Fungsi dialog keluar bersama + PopScope di MainPageFirst", "deadline": "2026-11-23"}
+      ]
+    },
+    {
+      "id": "eeaf9ff3-2727-4e30-a79f-99b74b956a02",
+      "key": "MYB-688",
+      "name": "Build staging 1.0.1+5 untuk QA",
+      "tasks": [
+        {"id": "cbb911b9-7f87-4854-9c42-3e6b8ab86ca7", "key": "MYB-692", "title": "Build APK staging 1.0.1+5 + changelog dan catatan QA", "deadline": "2026-11-23"},
+        {"id": "d220a03c-467e-4138-987f-6c375ab5c5b8", "key": "MYB-691", "title": "Verifikasi manual tombol back di Redmi Note 14 Pro 5G (Android 16)", "deadline": "2026-11-23"}
+      ]
+    }
+  ]
+}
