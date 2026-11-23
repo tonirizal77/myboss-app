@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode, kProfileMode;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:marionette_flutter/marionette_flutter.dart';
@@ -160,6 +161,17 @@ class MyApp extends StatelessWidget {
               // theme would show a half-way mix.
               themeAnimationDuration: Duration.zero,
               routerConfig: GoRouterSingleton.shared.routers,
+              // Every route sits in a ShellRoute navigator, so the root
+              // navigator never sees MainPage's PopScope. Closing any route
+              // on the root navigator (exit dialog, sheet, flushbar) made it
+              // report "can't handle back" to Android (predictive back,
+              // API 33+), and the next back press closed the app with no
+              // dialog. Keep back always in Flutter: PopScope decides, and
+              // when nothing can pop, WidgetsBinding calls SystemNavigator.pop.
+              onNavigationNotification: (_) {
+                SystemNavigator.setFrameworkHandlesBack(true);
+                return true;
+              },
               localizationsDelegates: context.localizationDelegates,
               supportedLocales: context.supportedLocales,
               locale: context.locale,

@@ -91,7 +91,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
         /// Do nothing if screen successfully popped
         if (didPop) return;
 
-        await _onPopInvokedDefault(context);
+        await _confirmExitApp(context);
 
         /// On Pop Invoked callbacks.
         // if (widget.onPopInvoked != null) {
@@ -144,25 +144,26 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
       // ThemeFlow.switchModeApp();
     }
   }
+}
 
-  /// Handle on will pop for Close App
-  Future<bool> _onPopInvokedDefault(BuildContext context) async {
-    final exitResult = await MyBossDialog.confirm(
-      context,
-      title: LocaleKeys.dialog_title_exit_app.tr(),
-      message: LocaleKeys.dialog_desc_exit_app.tr(),
-      cancelLabel: LocaleKeys.button_batal.tr(),
-      confirmLabel: LocaleKeys.button_exit_app.tr(),
-      icon: Icons.warning_amber_rounded,
-      barrierDismissible: false,
-    );
+/// Back press on a root page ([MainPage], [MainPageFirst]): asks before
+/// closing the app. Returns `true` when the user chose to exit.
+Future<bool> _confirmExitApp(BuildContext context) async {
+  final exitResult = await MyBossDialog.confirm(
+    context,
+    title: LocaleKeys.dialog_title_exit_app.tr(),
+    message: LocaleKeys.dialog_desc_exit_app.tr(),
+    cancelLabel: LocaleKeys.button_batal.tr(),
+    confirmLabel: LocaleKeys.button_exit_app.tr(),
+    icon: Icons.warning_amber_rounded,
+    barrierDismissible: false,
+  );
 
-    PrintHelper.printError("__ MainPage onWillpop: $exitResult");
+  PrintHelper.printError("__ confirm exit app: $exitResult");
 
-    if (exitResult ?? false) {
-      SystemChannels.platform.invokeMethod('SystemNavigator.pop');
-    }
-
-    return exitResult ?? false;
+  if (exitResult ?? false) {
+    SystemChannels.platform.invokeMethod('SystemNavigator.pop');
   }
+
+  return exitResult ?? false;
 }

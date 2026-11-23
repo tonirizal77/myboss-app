@@ -54,15 +54,22 @@ class _MainPageFirstState extends State<MainPageFirst>
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<BottomNavCubit, BottomNavState>(
-      listenWhen: (previous, current) =>
-          previous.currentIndex != current.currentIndex,
-      listener: (context, state) => _navigate(state.currentIndex),
-      child: Scaffold(
-        body: PageView(
-          controller: _pageController,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [const LoginPage(), const RegisterPage()],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        await _confirmExitApp(context);
+      },
+      child: BlocListener<BottomNavCubit, BottomNavState>(
+        listenWhen: (previous, current) =>
+            previous.currentIndex != current.currentIndex,
+        listener: (context, state) => _navigate(state.currentIndex),
+        child: Scaffold(
+          body: PageView(
+            controller: _pageController,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [const LoginPage(), const RegisterPage()],
+          ),
         ),
       ),
     );
