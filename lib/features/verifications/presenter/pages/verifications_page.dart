@@ -73,7 +73,10 @@ class VerificationsPage extends StatelessWidget {
         mainAxisAlignment: .center,
         spacing: 8,
         children: [
-          Image.asset(Assets.icWaBlack, color: AppTheme.surface(context)),
+          if (state.verifyData.isEmailChannel)
+            Icon(Icons.email_outlined, color: AppTheme.surface(context))
+          else
+            Image.asset(Assets.icWaBlack, color: AppTheme.surface(context)),
 
           Text(
             LocaleKeys.verify_send_otp.tr(),
@@ -87,11 +90,15 @@ class VerificationsPage extends StatelessWidget {
   }
 
   Column _contentBody(BuildContext context, VerifyState state) {
+    final _data = state.verifyData;
+
     return Column(
       mainAxisSize: .min,
       children: [
         Text(
-          LocaleKeys.verify_verify_phone.tr(),
+          _data.isEmailChannel
+              ? LocaleKeys.verify_verify_email.tr()
+              : LocaleKeys.verify_verify_phone.tr(),
           style: MyBossTextStyles.subtitleHuge2,
           textAlign: TextAlign.center,
         ),
@@ -106,10 +113,7 @@ class VerificationsPage extends StatelessWidget {
           height: 60,
           color: AppTheme.surfaceContainer(context),
           child: Text(
-            getIt<GeneralHelper>().maskPhone(
-              state.verifyData.phone,
-              isMaskContact: AppSetting.isMaskContact.value,
-            ),
+            _data.maskedOtpTarget,
             style: MyBossTextStyles.subtitleBig1,
           ),
         ),
@@ -117,7 +121,11 @@ class VerificationsPage extends StatelessWidget {
         SizedBox(height: 24),
 
         Text(
-          LocaleKeys.verify_otp_instruction.tr(),
+          _data.isEmailChannel
+              ? LocaleKeys.verify_otp_instruction_email.tr(
+                  args: [_data.maskedOtpTarget],
+                )
+              : LocaleKeys.verify_otp_instruction.tr(),
           style: MyBossTextStyles.bodyBig2,
           textAlign: TextAlign.center,
         ),

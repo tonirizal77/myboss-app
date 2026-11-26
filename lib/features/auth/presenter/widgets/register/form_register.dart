@@ -23,7 +23,9 @@ class _FormRegisterState extends State<FormRegister> {
   bool _emailTouched = false;
 
   bool _isValidName = false;
-  bool _isValidPhone = false;
+
+  /// The phone is optional (PRD-018): empty counts as valid.
+  bool _isValidPhone = true;
   bool _isValidEmail = false;
 
   RegistrationModel _register = const RegistrationModel();
@@ -64,11 +66,12 @@ class _FormRegisterState extends State<FormRegister> {
   }
 
   void _onPhone(String completeNumber) {
+    final isEmpty = _phone.text.trim().isEmpty;
     final valid =
-        _phone.text.isNotEmpty &&
-        (_fieldKeyPhone.currentState?.validate() ?? false);
+        isEmpty || (_fieldKeyPhone.currentState?.validate() ?? false);
 
-    _register = _register.copyWith(phone: completeNumber);
+    // An empty field still reports the dial code - keep the phone empty then.
+    _register = _register.copyWith(phone: isEmpty ? '' : completeNumber);
 
     // The phone field also reports while it is being created (inside build) -
     // only rebuild when the validity really changed.
@@ -145,32 +148,38 @@ class _FormRegisterState extends State<FormRegister> {
         ),
         const SizedBox(height: 16),
 
-        /// Phone Number
-        NormalPhoneField(
-          formFieldKey: _fieldKeyPhone,
-          controller: _phone,
-          label: LocaleKeys.label_phone.tr(),
-          onChanged: (value) => _onPhone(value.completeNumber),
-        ),
-        const SizedBox(height: 16),
-
-        /// Email
+        /// Email - the login identity and where the OTP goes (PRD-018)
         MyBossTextField(
           label: LocaleKeys.edit_profile_email_label.tr(),
           controller: _email,
           keyboardType: TextInputType.emailAddress,
-          textInputAction: TextInputAction.done,
+          textInputAction: TextInputAction.next,
           errorText: _emailError,
           onChanged: _onEmail,
-          onSubmitted: (_) {
-            if (_isValid) _submit();
-          },
           prefix: SvgPicture.asset(
             Assets.icInputMail,
             width: 22,
             height: 22,
             colorFilter: iconColor,
           ),
+        ),
+        if (_emailError == null) ...[
+          const SizedBox(height: 8),
+          Text(
+            LocaleKeys.auth_email_helper.tr(),
+            style: MyBossTextStyles.caption.copyWith(
+              color: MyBossColors.onSurfaceVariant,
+            ),
+          ),
+        ],
+        const SizedBox(height: 16),
+
+        /// Phone Number (optional)
+        NormalPhoneField(
+          formFieldKey: _fieldKeyPhone,
+          controller: _phone,
+          label: LocaleKeys.label_phone.tr(),
+          onChanged: (value) => _onPhone(value.completeNumber),
         ),
         const SizedBox(height: 32),
 

@@ -264,9 +264,8 @@ abstract class  LocaleKeys {
   static const auth_sign_in = 'auth.sign_in';
   static const auth_error_name_required = 'auth.error_name_required';
   static const auth_error_name_length = 'auth.error_name_length';
-  static const auth_tab_phone = 'auth.tab_phone';
-  static const auth_tab_email = 'auth.tab_email';
   static const auth_label_email = 'auth.label_email';
+  static const auth_email_helper = 'auth.email_helper';
   static const auth_invalid_email = 'auth.invalid_email';
   static const auth_btn_register = 'auth.btn_register';
   static const auth_terms_prefix = 'auth.terms_prefix';
@@ -285,6 +284,7 @@ abstract class  LocaleKeys {
   static const verify_title = 'verify.title';
   static const verify_send_otp = 'verify.send_otp';
   static const verify_verify_phone = 'verify.verify_phone';
+  static const verify_verify_email = 'verify.verify_email';
   static const verify_otp_instruction = 'verify.otp_instruction';
   static const verify_otp_instruction_with_phone = 'verify.otp_instruction_with_phone';
   static const verify_confirm_title = 'verify.confirm_title';

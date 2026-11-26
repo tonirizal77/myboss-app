@@ -128,12 +128,10 @@ class _DeleteAccountVerifyPageState extends State<DeleteAccountVerifyPage> {
           ),
           const SizedBox(height: 12),
           BlocBuilder<VerifyBloc, VerifyState>(
-            buildWhen: (a, b) => a.verifyData.phone != b.verifyData.phone,
+            buildWhen: (a, b) => a.verifyData.email != b.verifyData.email,
             builder: (context, state) {
-              final phone = getIt<GeneralHelper>().maskPhone(
-                state.verifyData.phone,
-                isMaskContact: AppSetting.isMaskContact.value,
-              );
+              // The OTP goes to the account email (PRD-018).
+              final target = state.verifyData.maskedOtpTarget;
 
               return Text.rich(
                 TextSpan(
@@ -141,9 +139,9 @@ class _DeleteAccountVerifyPageState extends State<DeleteAccountVerifyPage> {
                     color: MyBossColors.onSurfaceVariant,
                   ),
                   children: [
-                    TextSpan(text: LocaleKeys.verify_otp_sent.tr()),
+                    TextSpan(text: LocaleKeys.verify_otp_sent_email.tr()),
                     TextSpan(
-                      text: phone,
+                      text: target,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: MyBossColors.onSurface,

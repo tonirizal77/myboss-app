@@ -17,3 +17,12 @@ abstract class RegistrationModel with _$RegistrationModel {
   factory RegistrationModel.fromJson(Map<String, dynamic> json) =>
       _$RegistrationModelFromJson(json);
 }
+
+extension RegistrationSignUp on RegistrationModel {
+  /// Body for `/account/otp/sign-up`. The phone is optional (PRD-018) and
+  /// left out when empty.
+  Map<String, dynamic> signUpBody(String otpCode) => {
+    ...toJson(),
+    'otp_code': otpCode,
+  }..removeWhere((key, value) => key == 'phone' && '$value'.trim().isEmpty);
+}

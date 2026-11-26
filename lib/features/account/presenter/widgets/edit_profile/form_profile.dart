@@ -59,9 +59,11 @@ class _FormProfileState extends State<FormProfile> {
                   label: LocaleKeys.label_phone.tr(),
                   controller: _phone,
                   onEdit: () {
+                    // The OTP of a phone change goes to the email (PRD-018).
                     VerifyFlows.verifyEditProfile(
                       context,
                       phone: state.profile.phone,
+                      email: state.profile.email,
                       fromPage: FromPage.changeNumber,
                     );
                   },

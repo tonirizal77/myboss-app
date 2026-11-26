@@ -50,24 +50,19 @@ void main() {
     await EasyLocalization.ensureInitialized();
   });
 
-  testWidgets('starts in phone mode with the login button disabled', (
+  testWidgets('shows one email field and no phone/email switch', (
     tester,
   ) async {
     await _pump(tester);
 
-    expect(find.text('Phone'), findsOneWidget);
-    expect(find.byType(MyBossTextField), findsNothing);
+    expect(find.byType(MyBossTextField), findsOneWidget);
+    expect(find.text('Phone'), findsNothing);
+    expect(find.text('Email'), findsOneWidget); // hint of the field
     expect(_loginButton(tester).onPressed, isNull);
   });
 
-  testWidgets('email mode validates the address and enables login', (
-    tester,
-  ) async {
+  testWidgets('validates the address and enables login', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Email'));
-    await tester.pump();
-    expect(find.byType(MyBossTextField), findsOneWidget);
-    expect(_loginButton(tester).onPressed, isNull);
 
     await tester.enterText(find.byType(TextField), 'rangga@');
     await tester.pump();
@@ -78,25 +73,9 @@ void main() {
     await tester.pump();
     expect(find.text('Invalid email address'), findsNothing);
     expect(_loginButton(tester).onPressed, isNotNull);
-  });
 
-  testWidgets('switching modes clears the input', (tester) async {
-    await _pump(tester);
-
-    await tester.tap(find.text('Email'));
+    await tester.enterText(find.byType(TextField), '');
     await tester.pump();
-    await tester.enterText(find.byType(TextField), 'rangga@gmail.com');
-    await tester.pump();
-
-    await tester.tap(find.text('Phone'));
-    await tester.pump();
-    await tester.tap(find.text('Email'));
-    await tester.pump();
-
-    expect(
-      tester.widget<TextField>(find.byType(TextField)).controller?.text,
-      isEmpty,
-    );
     expect(_loginButton(tester).onPressed, isNull);
   });
 }

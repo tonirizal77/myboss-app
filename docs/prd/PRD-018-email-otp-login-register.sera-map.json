@@ -1,0 +1,50 @@
+{
+  "prd": "PRD-018-email-otp-login-register.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "468b6f17-9b2c-4943-b631-cb7d61402f24",
+      "key": "MYB-699",
+      "name": "Login hanya dengan email",
+      "tasks": [
+        {"id": "39248dcf-dee9-47a8-a772-4a2df084ed70", "key": "MYB-711", "title": "Form login email-only (hapus toggle & phone field) sesuai desain", "deadline": "2026-11-26"},
+        {"id": "1a35df17-a105-4f7c-8a22-53bf3a396bc1", "key": "MYB-710", "title": "VerifyFlows login hanya email + bersihkan terjemahan tab phone/email", "deadline": "2026-11-26"},
+        {"id": "a5466a14-a8a6-4103-862a-cd7a0c24032b", "key": "MYB-709", "title": "Widget test form login email", "deadline": "2026-11-26"}
+      ]
+    },
+    {
+      "id": "9b5c408d-e107-4e62-b894-b2fe1cb69835",
+      "key": "MYB-698",
+      "name": "Register dengan OTP email dan nomor HP opsional",
+      "tasks": [
+        {"id": "31fbd928-407c-41a4-aba9-975e549af202", "key": "MYB-708", "title": "Form register sesuai desain: urutan field, helper email, label tombol", "deadline": "2026-11-26"},
+        {"id": "accee63c-9ed8-4a1c-bc2b-9cdf62eb117f", "key": "MYB-707", "title": "Validasi nomor HP opsional + body sign-up tanpa phone kosong", "deadline": "2026-11-26"},
+        {"id": "28ca4414-f85c-4f79-8262-20dc2c5f3139", "key": "MYB-706", "title": "OTP register ke email (VerifyFlows.verifyRegister + getOtpCode) + terjemahan en/id", "deadline": "2026-11-26"},
+        {"id": "2e03f206-b826-48a4-ac6f-022fd8f2eec4", "key": "MYB-705", "title": "Widget test validasi form register", "deadline": "2026-11-26"}
+      ]
+    },
+    {
+      "id": "bbc453bb-1b8f-456c-9ace-0226dcaedd80",
+      "key": "MYB-697",
+      "name": "OTP ubah profil dan hapus akun via email",
+      "tasks": [
+        {"id": "3ed895e5-2aac-4254-82e8-f4fe3d286f25", "key": "MYB-704", "title": "Channel OTP selalu email + kontak tujuan per alur + update unit test", "deadline": "2026-11-26"},
+        {"id": "09fd58a9-1962-4b34-bf27-e12bd07eea72", "key": "MYB-703", "title": "Ubah nomor HP: OTP ke email akun (type email) di VerifyFlows", "deadline": "2026-11-26"},
+        {"id": "1901e324-9278-4470-bf2b-8ecd8c4533c5", "key": "MYB-702", "title": "Hapus akun: OTP ke email akun", "deadline": "2026-11-26"}
+      ]
+    },
+    {
+      "id": "86b353b5-2540-44f5-aee2-482b320fd8c6",
+      "key": "MYB-696",
+      "name": "Mock dan verifikasi alur OTP email",
+      "tasks": [
+        {"id": "36647fe7-ffff-4fc3-bc89-78ae0599215e", "key": "MYB-701", "title": "Mock/mockOverrides endpoint OTP email", "deadline": "2026-11-26"},
+        {"id": "64e4f3e1-637a-4e30-9344-c9a464961302", "key": "MYB-700", "title": "Verifikasi manual alur OTP email (macOS 3 ukuran + Android)", "deadline": "2026-11-26"}
+      ]
+    }
+  ]
+}

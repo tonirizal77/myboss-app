@@ -1,7 +1,7 @@
 part of '../pages.dart';
 
-/// Sign in page (Figma `sign in`): logo, headline, phone/email switch, login
-/// button and a link to register. The round button at the top right closes it.
+/// Sign in page (Figma `sign in`): logo, headline, email field, login button
+/// and a link to register. The round button at the top right closes it.
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 

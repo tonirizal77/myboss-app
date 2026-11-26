@@ -195,7 +195,11 @@ class AccountFlows {
   static Future<void> goToDeleteAccountVerifyPage(BuildContext context) async {
     getIt<LoadingHelper>().turnOnLoading();
 
-    await VerifyFlows.verifyDeleteAccount(context, phone: profile.phone);
+    await VerifyFlows.verifyDeleteAccount(
+      context,
+      email: profile.email,
+      phone: profile.phone,
+    );
 
     if (!context.mounted) return;
 

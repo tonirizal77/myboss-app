@@ -14,23 +14,21 @@ class VerifyFlows {
   ///
   /// 1. Verify Initial Login
   ///
-  /// Sign in with either [phone] or [email] (exactly one is filled).
+  /// Sign in with [email]; the OTP goes to that email (PRD-018).
   static void verifyLogin(
     BuildContext context, {
-    String phone = '',
-    String email = '',
+    required String email,
     required FromPage fromPage,
   }) {
     // - Verify Event Initial Data
     // - and then Goto Verifications Page with listener
     context.read<VerifyBloc>().add(
-      VerifyEvent.initial(
-        VerifyModel(phone: phone, email: email, fromPage: fromPage),
-      ),
+      VerifyEvent.initial(VerifyModel(email: email, fromPage: fromPage)),
     );
   }
 
-  /// 2. Verify Initial Register
+  /// 2. Verify Initial Register - the OTP goes to `register.email`; the phone
+  /// is optional.
   static void verifyRegister(
     BuildContext context, {
     required RegistrationModel register,
@@ -42,6 +40,7 @@ class VerifyFlows {
       VerifyEvent.initial(
         VerifyModel(
           phone: register.phone,
+          email: register.email,
           register: register,
           fromPage: fromPage,
         ),
@@ -101,23 +100,28 @@ class VerifyFlows {
   /// return - lihat race condition yang sama seperti dijelaskan di
   /// [updateDeleteAccountReason]. Pemanggilnya (mis.
   /// [AccountFlows.goToDeleteAccountVerifyPage]) langsung melanjutkan
-  /// dengan [getOtpCode] setelah ini, yang membaca `verifyData.phone`/
-  /// `.fromPage` dari state bloc saat itu.
+  /// dengan [getOtpCode] setelah ini, yang membaca `verifyData.email`/
+  /// `.fromPage` dari state bloc saat itu. OTP dikirim ke [email] (PRD-018).
   static Future<void> verifyDeleteAccount(
     BuildContext context, {
-    required String phone,
+    required String email,
+    String phone = '',
   }) async {
     final _bloc = context.read<VerifyBloc>();
 
     _bloc.add(
       VerifyEvent.initial(
-        VerifyModel(phone: phone, fromPage: FromPage.deleteAccount),
+        VerifyModel(
+          email: email,
+          phone: phone,
+          fromPage: FromPage.deleteAccount,
+        ),
       ),
     );
 
     await _bloc.stream.firstWhere(
       (s) =>
-          s.verifyData.phone == phone &&
+          s.verifyData.email == email &&
           s.verifyData.fromPage == FromPage.deleteAccount,
     );
   }
@@ -147,8 +151,10 @@ class VerifyFlows {
 
   /// === OTP ===
   ///
-  /// Change phone/email OTPs are always sent over WhatsApp.
-  static const String _otpChannel = 'whatsapp';
+  /// Every OTP goes to the account email (PRD-018). For a phone change the
+  /// backend sends the code of both steps to the email on file.
+  // TODO(backend): confirm `type: email` on /profile/phone/* (PRD-018).
+  static const String _otpChannel = 'email';
 
   /// `data.reset_token` returned by verifying the old phone/email; required
   /// to request the OTP for the new one.
@@ -172,17 +178,15 @@ class VerifyFlows {
     final _fromPage = verifyData.fromPage;
 
     if (_fromPage == FromPage.login) {
-      // TODO(backend): confirm that sign-in accepts `email` (hayo API only
-      // documents `phone`).
+      // TODO(backend): confirm that sign-in accepts `email` (PRD-018).
       _param = ParamOtp(
-        body: verifyData.email.isNotEmpty
-            ? {'email': verifyData.email}
-            : {'phone': verifyData.phone},
+        body: {'email': verifyData.email},
         url: Endpoints.signInSendCode,
       );
     } else if (_fromPage == FromPage.register) {
+      // TODO(backend): confirm that sign-up/send accepts `email` (PRD-018).
       _param = ParamOtp(
-        body: {'phone': verifyData.phone},
+        body: {'email': verifyData.email},
         url: Endpoints.signUpSendCode,
       );
     } else if (_fromPage == FromPage.changeNumber) {
@@ -210,8 +214,9 @@ class VerifyFlows {
         url: Endpoints.changeEmailSendOtp,
       );
     } else if (_fromPage == FromPage.deleteAccount) {
+      // TODO(backend): confirm that delete/send-otp accepts `email` (PRD-018).
       _param = ParamOtp(
-        body: {'phone': verifyData.phone},
+        body: {'email': verifyData.email},
         url: Endpoints.deleteAccountSendOtp,
       );
     }
@@ -235,18 +240,12 @@ class VerifyFlows {
     if (_fromPage == FromPage.login) {
       _param = ParamOtp(
         url: Endpoints.signIn,
-        body: {
-          if (verifyData.email.isNotEmpty)
-            'email': verifyData.email
-          else
-            'phone': verifyData.phone,
-          'otp_code': otpCode,
-        },
+        body: {'email': verifyData.email, 'otp_code': otpCode},
       );
     } else if (_fromPage == FromPage.register) {
       _param = ParamOtp(
         url: Endpoints.signUp,
-        body: {...verifyData.register.toJson(), "otp_code": otpCode},
+        body: verifyData.register.signUpBody(otpCode),
       );
     } else if (_fromPage == FromPage.changeNumber) {
       _param = ParamOtp(
