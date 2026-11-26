@@ -58,7 +58,7 @@ class UserRemoteImpl implements UserRemote {
 
   @override
   ResultFuture<DataMap> deleteAccount() async {
-    /// Confirmed in Postman (hayo): this route only exists for HTTP DELETE -
+    /// Confirmed in Postman: this route only exists for HTTP DELETE -
     /// a POST gets 406 "Page Not Found".
     final resp = await DioDelete.call(
       url: ConfigServer.branchUrl(Endpoints.deleteAccountReal),

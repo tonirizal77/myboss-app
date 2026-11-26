@@ -25,7 +25,7 @@ abstract class AccountRepo {
   ResultFuture<ReasonsModel> getReasons();
 }
 
-/// Points (replaces the hayo stamps).
+/// Loyalty points of the member.
 abstract class PointsRepo {
   const PointsRepo();
 

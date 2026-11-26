@@ -11,7 +11,6 @@ import 'package:myboss_app/features/features.dart';
 part 'account_page.dart';
 part 'about_us_page.dart';
 part 'tnc_page.dart';
-part 'faq_page.dart';
 part 'voucher_page.dart';
 
 part 'edit_profile/edit_profile_page.dart';

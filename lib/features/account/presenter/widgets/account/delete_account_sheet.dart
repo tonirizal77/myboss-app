@@ -204,8 +204,11 @@ class _EmailConfirmationDeleteAccount extends StatefulWidget {
 
 class _EmailConfirmationDeleteAccountState
     extends State<_EmailConfirmationDeleteAccount> {
-  // TODO(content): MyBoss support email (still the hayo address).
-  static const String _supportEmail = "weare@hayo.co.id";
+  // TODO(content): MyBoss support email. Empty = the support line is hidden
+  // and the request button disabled (PRD-019).
+  static const String _supportEmail = "";
+
+  static bool get _hasSupportEmail => _supportEmail.isNotEmpty;
 
   /// Optimistic/unverified - see [EmailDeleteRequestLocalState].
   bool _hasSentRequest = false;
@@ -286,17 +289,19 @@ class _EmailConfirmationDeleteAccountState
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text.rich(
-                _withBold(
-                  LocaleKeys.akun_delete_confirm_info1.tr(
-                    args: [_supportEmail],
+              if (_hasSupportEmail) ...[
+                Text.rich(
+                  _withBold(
+                    LocaleKeys.akun_delete_confirm_info1.tr(
+                      args: [_supportEmail],
+                    ),
+                    _supportEmail,
+                    bodyStyle,
                   ),
-                  _supportEmail,
-                  bodyStyle,
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
+              ],
               Text.rich(
                 _withBold(
                   LocaleKeys.akun_delete_confirm_info2.tr(args: [userEmail]),
@@ -332,7 +337,7 @@ class _EmailConfirmationDeleteAccountState
             Icons.mail_outline_rounded,
             color: MyBossColors.onDanger,
           ),
-          onPressed: () => _onSendRequest(context),
+          onPressed: _hasSupportEmail ? () => _onSendRequest(context) : null,
         ),
       ],
     );

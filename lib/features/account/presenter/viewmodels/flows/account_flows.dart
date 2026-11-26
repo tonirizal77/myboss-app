@@ -136,7 +136,7 @@ class AccountFlows {
   /// - Delete Account (Step 1: confirmation)
   ///
   /// The mode comes from [AppSetting.deleteAccountMode] (direct / pending /
-  /// emailConfirmation, ported from hayo-app). When a request is already
+  /// emailConfirmation). When a request is already
   /// pending, go straight to its status page instead of letting the user
   /// file a second one.
   static void goToDeleteAccount(BuildContext context) {
@@ -520,11 +520,6 @@ class AccountFlows {
   /// 7. Goto Page About Us
   static void goToAboutUsPage(BuildContext context) {
     context.pushNamed(RouteNames.aboutUsPage);
-  }
-
-  /// 8. Goto Page Faq Us
-  static void goToFaqPage(BuildContext context) {
-    context.pushNamed(RouteNames.faqPage);
   }
 
   /// 9. Goto Page TNC Us

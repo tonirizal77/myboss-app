@@ -11,12 +11,12 @@ void main() {
   });
   tearDown(() => getIt.reset());
 
-  test('endpoints follow the fixed hayo delete-account API', () {
-    expect(Endpoints.deleteAccountReal, '/profile/hayo/delete-account');
-    expect(Endpoints.deleteAccountSendOtp, '/customer/hayo/delete/send-otp');
-    expect(Endpoints.deleteAccountVerifyOtp, '/customer/hayo/delete/request');
-    expect(Endpoints.deleteAccountCancel, '/customer/hayo/delete/cancel');
-    expect(Endpoints.deleteReason, '/customer/hayo/delete/reasons');
+  test('endpoints follow the MyBoss delete-account API', () {
+    expect(Endpoints.deleteAccountReal, '/profile/delete-account');
+    expect(Endpoints.deleteAccountSendOtp, '/customer/delete/send-otp');
+    expect(Endpoints.deleteAccountVerifyOtp, '/customer/delete/request');
+    expect(Endpoints.deleteAccountCancel, '/customer/delete/cancel');
+    expect(Endpoints.deleteReason, '/customer/delete/reasons');
   });
 
   // needConfirmOTP false since 2026-11-09: delete right away after the

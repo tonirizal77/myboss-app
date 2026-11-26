@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository. See [README.md](README
 
 ## Project
 
-`myboss_app` — Flutter app for MyBoss (Oraimo), scaffolded from `flutter_app_template` (clean architecture). Theme/branding comes from `mobile_app_core` (git, branch `mybos-core`). Business content (copy, assets, endpoints) is still placeholder data inherited from `hayo_app` — replace per product requirements.
+`myboss_app` — Flutter app for MyBoss (Oraimo), scaffolded from `flutter_app_template` (clean architecture). Theme/branding comes from `mobile_app_core` (git, branch `mybos-core`). Content without a MyBoss version yet (FAQ, support email) is hidden rather than borrowed from another brand (PRD-019).
 
 Targets: Android, iOS, macOS, web (windows folder exists but is unused). Dart SDK `^3.12.2`.
 

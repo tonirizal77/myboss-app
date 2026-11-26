@@ -17,14 +17,6 @@ final class RouteAccount {
     ),
 
     GoRoute(
-      path: '/${RouteNames.confirmOtpProfilePage}',
-      name: RouteNames.confirmOtpProfilePage,
-      builder: (context, state) {
-        return const ConfirmOtpProfileListener(child: ConfirmOtpProfilePage());
-      },
-    ),
-
-    GoRoute(
       path: "/${RouteNames.newPhoneNumberPage}",
       name: RouteNames.newPhoneNumberPage,
       builder: (context, state) => const ChangeNewPhonePage(),
@@ -46,12 +38,6 @@ final class RouteAccount {
       path: "/${RouteNames.tncPage}",
       name: RouteNames.tncPage,
       builder: (context, state) => const TncPage(),
-    ),
-
-    GoRoute(
-      path: "/${RouteNames.faqPage}",
-      name: RouteNames.faqPage,
-      builder: (context, state) => const FaqPage(),
     ),
 
     GoRoute(

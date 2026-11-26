@@ -1,6 +1,6 @@
 part of 'pages.dart';
 
-/// Delete account step 2 (ported from hayo-app): reason + OTP on one page.
+/// Delete account step 2: reason + OTP on one page.
 /// The OTP was already sent before opening this page
 /// ([AccountFlows.goToDeleteAccountVerifyPage]); this page only loads the
 /// reasons.

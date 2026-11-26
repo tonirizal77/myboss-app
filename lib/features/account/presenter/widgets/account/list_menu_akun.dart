@@ -56,28 +56,7 @@ class ListMenuAkun extends StatelessWidget {
                   },
                 ),
 
-                ButtonMenuAkun(
-                  icon: Image.asset(
-                    Assets.menufaq,
-                    color: AppTheme.onSurface(context),
-                  ),
-                  // height: 80,
-                  title: Text(
-                    LocaleKeys.akun_faq.tr(),
-                    style: MyBossTextStyles.subtitle.copyWith(height: 1),
-                    textAlign: TextAlign.left,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  borderRadius: isLoggedIn
-                      ? null
-                      : Responsive.isMobile(context)
-                      ? null
-                      : BorderRadius.only(bottomLeft: Radius.circular(20)),
-                  onTap: () {
-                    AccountFlows.goToFaqPage(context);
-                  },
-                ),
+                // FAQ hidden until MyBoss content exists (PRD-019).
               ],
             ),
           ),

@@ -1,5 +1,5 @@
 name: myboss_app
-description: "Starter template - full clean-architecture copy of hayo_app's core_feat/features, for scaffolding new apps. Business content (copy, assets, endpoints) is hayo_app's own as placeholder dummy data - replace per project."
+description: "MyBoss (Oraimo) member app - Flutter, clean architecture."
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
@@ -16,11 +16,8 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # `hayo_core` branch - gives this template hayo_app's actual theme
-  # tokens (colors/fonts) so it looks identical out of the box. Once this
-  # becomes a real project with its own brand, fork your own
-  # `<app>_core` branch off `main` the same way hayo_app forked
-  # `hayo_core` (see mobile_app_core's README / hayo_app's CLAUDE.md).
+  # Shared core (helpers, base widgets); branch `myboss-core` carries the
+  # MyBoss variant. Brand tokens live in lib/core_feat/theme/mybos_colors.dart.
   mobile_app_core:
     # path: ../mobile_app_core
     git:
@@ -99,9 +96,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # hayo_app's own assets, copied wholesale as placeholder/dummy content -
-  # swap per project (brand images/icons/svg, translation copy) once this
-  # becomes a real app. See README.md.
   assets:
     - assets/fonts/Lato/
     - assets/fonts/Onest/

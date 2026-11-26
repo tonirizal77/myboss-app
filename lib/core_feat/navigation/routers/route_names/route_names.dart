@@ -28,7 +28,6 @@ class RouteNames {
 
   static const String confirmationsPage = 'confirmations-page';
   static const String confirmOtpUserPage = 'confirm-otp-user';
-  static const String confirmOtpProfilePage = 'confirm-otp-profile';
 
   /// Main Page
   static const String mainPage = 'main-page';
@@ -37,7 +36,6 @@ class RouteNames {
   /// Accounts menu
   static const String aboutUsPage = 'about-us';
   static const String tncPage = 'tnc';
-  static const String faqPage = 'faq';
   static const String voucherPage = 'voucher';
   static const String pointsPage = 'points';
 

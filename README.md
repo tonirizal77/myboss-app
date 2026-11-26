@@ -2,7 +2,7 @@
 
 Aplikasi mobile Flutter untuk MyBoss, dibangun dari `flutter_app_template` (clean architecture) dengan tema/branding yang mengambil dari `mobile_app_core` (branch `mybos-core`).
 
-> Catatan: konten bisnis (copy, assets, endpoint) saat ini masih placeholder dari `hayo_app` sebagai starter — ganti sesuai kebutuhan produk MyBoss.
+> Catatan: konten yang belum final (mis. FAQ, email support) disembunyikan sampai konten MyBoss tersedia — lihat `docs/prd/`.
 
 ## Arsitektur
 

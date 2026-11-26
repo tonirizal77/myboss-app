@@ -1,0 +1,39 @@
+{
+  "prd": "PRD-019-hayo-cleanup.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "c7103ea8-8c7b-4279-a713-50c7122f851d",
+      "key": "MYB-714",
+      "name": "Hapus konten HaYo yang tampil ke user",
+      "tasks": [
+        {"id": "6f6ef492-7ae3-4d48-af81-d74bb92b7f3a", "key": "MYB-722", "title": "Sembunyikan FAQ: hapus FaqPage statis, route, menu, dan teks FAQ HaYo en/id", "deadline": "2026-11-26"},
+        {"id": "68ed7488-4089-4b89-8c4f-c86870b1b8f2", "key": "MYB-721", "title": "Sheet hapus akun tanpa email support hayo", "deadline": "2026-11-26"}
+      ]
+    },
+    {
+      "id": "dfb689c4-a6f1-4ea1-845c-d5ccffbbaf2d",
+      "key": "MYB-713",
+      "name": "Hapus kode dan aset sisa HaYo yang tidak dipakai",
+      "tasks": [
+        {"id": "270b797b-b42f-46f8-98c8-478efeb15e34", "key": "MYB-720", "title": "Hapus widget tier/stamp HaYo + terjemahan + aset terkait", "deadline": "2026-11-26"},
+        {"id": "451cc5a4-b001-47d7-884c-eaca5e937c9b", "key": "MYB-719", "title": "Hapus halaman OTP lama dan kode mati di verification_profile_page", "deadline": "2026-11-26"},
+        {"id": "570459b7-95d8-4b28-82cf-10a1662941bd", "key": "MYB-718", "title": "Hapus konstanta Assets dan file aset yang tidak dirujuk", "deadline": "2026-11-26"}
+      ]
+    },
+    {
+      "id": "5ba07fc1-3001-4a45-a2c8-bc12123ea51c",
+      "key": "MYB-712",
+      "name": "Rapikan dokumen, komentar, dan test dari HaYo",
+      "tasks": [
+        {"id": "6b684ffb-cb10-4c43-9a3e-5cf53d3ea9f4", "key": "MYB-717", "title": "Rapikan pubspec, README, CLAUDE.md, komentar kode, .env; hapus ENDPOINT-MIGRATION.md", "deadline": "2026-11-26"},
+        {"id": "3994c4aa-3f66-4afd-8a9c-93132afe1343", "key": "MYB-716", "title": "Perbaiki delete_account_test ke path endpoint saat ini + hapus widget_test template", "deadline": "2026-11-26"},
+        {"id": "461cd1ea-a341-4f85-8c98-c7fe434689a0", "key": "MYB-715", "title": "Verifikasi macOS (Akun, sheet hapus akun, Home member)", "deadline": "2026-11-26"}
+      ]
+    }
+  ]
+}

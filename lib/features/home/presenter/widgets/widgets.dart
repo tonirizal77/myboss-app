@@ -10,10 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:myboss_app/core_feat/core_feat.dart';
 import 'package:myboss_app/features/features.dart';
 
-part 'card_member_home.dart';
 part 'card_member_barcode.dart';
-part 'card_message.dart';
-part 'card_message_free.dart';
 
 part 'guest/guest_hero.dart';
 part 'guest/guest_brands.dart';
