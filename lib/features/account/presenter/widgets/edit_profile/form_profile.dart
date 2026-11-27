@@ -54,19 +54,11 @@ class _FormProfileState extends State<FormProfile> {
                 ),
                 const SizedBox(height: 16),
 
-                /// Phone number (changed with OTP)
+                /// Phone number (changed directly, no OTP)
                 _readOnlyField(
                   label: LocaleKeys.label_phone.tr(),
                   controller: _phone,
-                  onEdit: () {
-                    // The OTP of a phone change goes to the email (PRD-018).
-                    VerifyFlows.verifyEditProfile(
-                      context,
-                      phone: state.profile.phone,
-                      email: state.profile.email,
-                      fromPage: FromPage.changeNumber,
-                    );
-                  },
+                  onEdit: () => AccountFlows.goToNewPhonePage(context),
                 ),
                 const SizedBox(height: 16),
 

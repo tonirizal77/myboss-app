@@ -1,0 +1,20 @@
+{
+  "prd": "PRD-020-change-phone-without-otp.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "9a06a6a6-ba9c-400e-82dd-c21c5cb04b9f",
+      "key": "MYB-733",
+      "name": "Ganti nomor HP di profile tanpa OTP",
+      "tasks": [
+        {"id": "24c09605-a287-4493-ada8-3eb6b0694382", "key": "MYB-736", "title": "Edit Profile: tombol edit HP langsung ke halaman nomor baru (tanpa OTP)", "deadline": "2026-11-27"},
+        {"id": "08c26e2b-cad6-4a97-8a7d-1dee8be8f18f", "key": "MYB-735", "title": "Halaman nomor baru: simpan via PUT /profile/update (AccountFlows.changePhone), validasi & batal", "deadline": "2026-11-27"},
+        {"id": "ff04b779-5d6a-4efc-9980-9c33d1667df6", "key": "MYB-734", "title": "Verifikasi analyze + test, PRD-020 dan Sera mapping", "deadline": "2026-11-27"}
+      ]
+    }
+  ]
+}

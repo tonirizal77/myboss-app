@@ -43,10 +43,8 @@ class _ChangeNewPhonePageState extends State<ChangeNewPhonePage> {
     super.dispose();
   }
 
-  void _onCancel(BuildContext context) {
-    context.read<VerifyBloc>().add(VerifyEvent.reset());
-    context.goNamed(RouteNames.mainPage);
-  }
+  /// Back to Edit Profile (no OTP pages in between any more).
+  void _onCancel(BuildContext context) => context.pop();
 
   @override
   Widget build(BuildContext context) {
@@ -59,13 +57,7 @@ class _ChangeNewPhonePageState extends State<ChangeNewPhonePage> {
       ),
       useScrollView: true,
       maxWidth: Responsive.minWidthMobile,
-      body: BlocListener<VerifyBloc, VerifyState>(
-        listenWhen: (previous, current) =>
-            current.action == ActionVerify.initial,
-        listener: (context, state) {
-          context.pushNamed(RouteNames.verificationProfilePage);
-        },
-        child: Form(
+      body: Form(
           key: _formKey,
           child: Padding(
             padding: const EdgeInsets.all(16.0),
@@ -83,10 +75,14 @@ class _ChangeNewPhonePageState extends State<ChangeNewPhonePage> {
                     });
                   },
                   validator: (value) {
-                    final _oldPhone =
-                        getIt<VerifyBloc>().state.verifyData.phone;
+                    final _oldPhone = VerifyFlows.e164(
+                      AccountFlows.profile.phone,
+                    );
+                    final _newPhone = VerifyFlows.e164(
+                      value?.completeNumber ?? "",
+                    );
 
-                    if (_oldPhone == value?.completeNumber) {
+                    if (_oldPhone.isNotEmpty && _oldPhone == _newPhone) {
                       return LocaleKeys.edit_profile_error_phone_same.tr();
                     }
 
@@ -97,21 +93,18 @@ class _ChangeNewPhonePageState extends State<ChangeNewPhonePage> {
             ),
           ),
         ),
-      ),
       bottomNav: ButtonAction(
         label1: LocaleKeys.button_batal.tr(),
         label2: LocaleKeys.button_simpan.tr(),
-        enabled: _formKey.currentState?.validate() ?? false,
+        enabled:
+            _completePhone.isNotEmpty &&
+            (_formKey.currentState?.validate() ?? false),
         onCancel: () => _onCancel(context),
         onApply: () async {
           FocusManager.instance.primaryFocus?.unfocus();
 
-          /// Initial data
-          VerifyFlows.verifyNewPhone(
-            context,
-            phone: _completePhone,
-            fromPage: FromPage.changeNewNumber,
-          );
+          /// Save right away - a phone change needs no OTP.
+          await AccountFlows.changePhone(context, _completePhone);
         },
       ),
     );

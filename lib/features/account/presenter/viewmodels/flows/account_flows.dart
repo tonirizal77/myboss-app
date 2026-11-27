@@ -108,9 +108,43 @@ class AccountFlows {
     context.pushNamed(RouteNames.editProfilePage);
   }
 
-  /// 3. Goto Page Verify Change Phone Number
+  /// 3. Goto Page Change Phone Number (no OTP)
   static void goToNewPhonePage(BuildContext context) {
     context.pushNamed(RouteNames.newPhoneNumberPage);
+  }
+
+  /// 3b. Save the new phone straight through `PUT /profile/update` - a
+  /// phone change needs no OTP. Name / avatar are resent from the saved
+  /// profile (not the unsaved Edit Profile form) so only the phone changes.
+  ///
+  /// Calls the usecase directly instead of `ProfileEvent.updateProfile`:
+  /// that event's `changeProfile` action would trigger the Edit Profile
+  /// page listener (success toast + pop) underneath this page.
+  // TODO(backend): confirm `/profile/update` accepts `phone`.
+  static Future<void> changePhone(BuildContext context, String phone) async {
+    final _phone = VerifyFlows.e164(phone);
+
+    getIt<LoadingHelper>().turnOnLoading();
+
+    final _result = await getIt<UpdateProfileUc>().call({
+      'name': profile.name,
+      'avatar_id': profile.avatarId,
+      'phone': _phone,
+    });
+
+    getIt<LoadingHelper>().turnOffLoading();
+
+    if (!context.mounted) return;
+
+    await _result.fold(
+      (_l) => getIt<FlushbarHelper>().showErrorFlushbar(
+        context: context,
+        message: _l.error.message,
+      ),
+      (_r) => onChangedProfile(context, {
+        'data': {'phone': _r.phone.isNotEmpty ? _r.phone : _phone},
+      }),
+    );
   }
 
   /// 4. Goto Page Verify Change Email

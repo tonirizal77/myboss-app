@@ -163,7 +163,7 @@ class VerifyFlows {
       "";
 
   /// Backend expects phones as `+62…`: strip spaces/dashes, add `+`.
-  static String _e164(String phone) {
+  static String e164(String phone) {
     final _digits = phone.replaceAll(RegExp(r'[\s-]'), '');
     if (_digits.isEmpty || _digits.startsWith('+')) return _digits;
     return '+$_digits';
@@ -191,7 +191,7 @@ class VerifyFlows {
       );
     } else if (_fromPage == FromPage.changeNumber) {
       _param = ParamOtp(
-        body: {'old_phone': _e164(verifyData.phone), 'type': _otpChannel},
+        body: {'old_phone': e164(verifyData.phone), 'type': _otpChannel},
         url: Endpoints.changePhoneSendOtp,
       );
     } else if (_fromPage == FromPage.changeEmail) {
@@ -203,7 +203,7 @@ class VerifyFlows {
       _param = ParamOtp(
         body: {
           'reset_token': _resetToken,
-          'new_phone': _e164(verifyData.newPhone),
+          'new_phone': e164(verifyData.newPhone),
           'type': _otpChannel,
         },
         url: Endpoints.changePhoneSendOtp,
@@ -251,7 +251,7 @@ class VerifyFlows {
       _param = ParamOtp(
         url: Endpoints.changePhoneVerifyOtp,
         body: {
-          'old_phone': _e164(verifyData.phone),
+          'old_phone': e164(verifyData.phone),
           'type': _otpChannel,
           'token': otpCode,
         },
@@ -265,7 +265,7 @@ class VerifyFlows {
       _param = ParamOtp(
         url: Endpoints.changePhoneVerifyOtp,
         body: {
-          'new_phone': _e164(verifyData.newPhone),
+          'new_phone': e164(verifyData.newPhone),
           'type': _otpChannel,
           'token': otpCode,
         },
