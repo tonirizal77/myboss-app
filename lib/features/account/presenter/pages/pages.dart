@@ -14,7 +14,6 @@ part 'tnc_page.dart';
 part 'voucher_page.dart';
 
 part 'edit_profile/edit_profile_page.dart';
-part 'edit_profile/change_new_phone_page.dart';
 part 'edit_profile/change_new_email_page.dart';
 part 'points_page.dart';
 part 'delete_account_verify_page.dart';

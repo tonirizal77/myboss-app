@@ -1,0 +1,20 @@
+{
+  "prd": "PRD-021-edit-profile-inline-phone.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "6e53336a-3959-4350-8860-025bc24ed36b",
+      "key": "MYB-758",
+      "name": "Edit nomor HP langsung di Edit Profile",
+      "tasks": [
+        {"id": "cf7c4f7d-394d-44ef-bf3f-5f24452a8198", "key": "MYB-761", "title": "Field nomor HP inline di Edit Profile + validasi, hapus halaman New Phone Number", "deadline": "2026-11-30"},
+        {"id": "4f478867-671c-4860-8a8b-ec7b8c06f633", "key": "MYB-760", "title": "Save satu request /profile/update {name, avatar_id, phone} + toast \"Phone number updated!\"", "deadline": "2026-11-30"},
+        {"id": "edee5b4e-a564-42bd-99d1-9c18adee5a4f", "key": "MYB-759", "title": "Fix kode negara field telepon (+93 → +62) + unit/widget test", "deadline": "2026-11-30"}
+      ]
+    }
+  ]
+}

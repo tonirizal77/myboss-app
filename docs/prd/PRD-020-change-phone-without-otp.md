@@ -17,6 +17,7 @@ Mengganti nomor HP di Edit Profile saat ini butuh dua kali OTP: verifikasi nomor
 
 ## Keputusan & Asumsi
 
+0. **Diganti oleh PRD-021:** nomor kini diedit langsung di Edit Profile dan disimpan lewat `PUT /profile/update` (`name`, `avatar_id`, `phone`); halaman nomor baru dan `PUT /profile/phone` sudah dihapus.
 1. Nomor baru disimpan lewat endpoint khusus `PUT /profile/phone` dengan body `{ "phone": "+62…" }` (`Endpoints.changePhoneProfile`, `ChangePhoneUc`). Awalnya lewat `PUT /profile/update` (kirim ulang nama + `avatar_id`); diganti setelah backend menyediakan endpoint ini (MYB-757).
 2. Terkonfirmasi: backend menyimpan nomor tanpa OTP.
 3. Kode OTP ganti nomor (`FromPage.changeNumber` / `changeNewNumber`, `VerifyModel.newPhone`, endpoint `/profile/phone/send-verification` & `verify-verification` beserta mock-nya) sudah dihapus (MYB-757).

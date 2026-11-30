@@ -137,7 +137,7 @@ class VerifyFlows {
   /// === OTP ===
   ///
   /// Every OTP goes to the account email (PRD-018). A phone change needs no
-  /// OTP: it is saved by `AccountFlows.changePhone` (PRD-020).
+  /// OTP: it is saved from Edit Profile by `ProfileEditFlows.save` (PRD-021).
 
   /// `data.reset_token` returned by verifying the old email; required to
   /// request the OTP for the new one.

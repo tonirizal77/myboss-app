@@ -45,9 +45,48 @@ class ProfileEditFlows {
         ProfileEditModel(
           avatar: AvatarsModel(fimg: _profile.favatar, id: _profile.avatarId),
           name: _profile.name,
+          phone: VerifyFlows.e164(_profile.phone),
         ),
       ),
     );
+  }
+
+  /// National part of a stored phone for the +62 phone field
+  /// (`+6285…` / `6285…` / `085…` → `85…`).
+  static String nationalNumber(String phone) {
+    var _digits = phone.replaceAll(RegExp(r'\D'), '');
+    if (_digits.startsWith('62')) _digits = _digits.substring(2);
+    if (_digits.startsWith('0')) _digits = _digits.substring(1);
+    return _digits;
+  }
+
+  static void updatePhone(
+    BuildContext context, {
+    required String phone,
+    required bool isValid,
+  }) {
+    final _formData = formData.copyWith(phone: phone, isPhoneValid: isValid);
+    if (_formData == formData) return;
+
+    context.read<ProfileBloc>().add(ProfileEvent.updateFormField(_formData));
+  }
+
+  /// Save on Edit Profile (PRD-021): one `PUT /profile/update` with name,
+  /// avatar and phone (`+62…`, left out when empty). No OTP for the phone.
+  /// The Edit Profile listener then shows "Phone number updated!" and stays
+  /// when only the phone changed, otherwise the success message + close.
+  static Future<void> save(BuildContext context) async {
+    final _form = formData;
+
+    if (!_form.isPhoneValid) return;
+
+    final _phone = VerifyFlows.e164(_form.phone);
+
+    await updateProfile(context, {
+      'name': _form.name,
+      'avatar_id': _form.avatar.id,
+      if (_phone.isNotEmpty) 'phone': _phone,
+    });
   }
 
   static void updateAvatar(BuildContext context, AvatarsModel avatar) {
@@ -68,7 +107,7 @@ class ProfileEditFlows {
     BuildContext context,
     DataMap formData,
   ) async {
-    /// Update Profile (avatar and name)
+    /// Update Profile (avatar, name and phone)
     context.read<ProfileBloc>().add(ProfileEvent.updateProfile(formData));
   }
 

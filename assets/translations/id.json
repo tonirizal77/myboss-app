@@ -283,10 +283,10 @@
   "edit_profile": {
     "title": "Edit Profil",
     "success": "Profil berhasil diperbarui!",
-    "new_phone_title": "Nomor Telepon Baru",
+    "phone_updated": "Nomor telepon berhasil diperbarui!",
     "new_email_title": "Email Baru",
     "email_label": "Email",
-    "error_phone_same": "Nomor tidak boleh sama",
+    "error_phone_required": "Nomor telepon wajib diisi",
     "error_email_required": "Email wajib diisi",
     "error_email_same": "Email tidak boleh sama",
     "error_email_invalid": "Email tidak valid"

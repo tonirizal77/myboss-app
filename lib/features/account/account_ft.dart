@@ -57,7 +57,6 @@ class AccountFt {
     getIt.registerLazySingleton(() => GetAvatarsUc(getIt()));
     getIt.registerLazySingleton(() => GetProfileUc(getIt()));
     getIt.registerLazySingleton(() => UpdateProfileUc(getIt()));
-    getIt.registerLazySingleton(() => ChangePhoneUc(getIt()));
     getIt.registerLazySingleton(() => GenerateCodeUc(getIt()));
 
     /// - Points

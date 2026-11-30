@@ -59,24 +59,19 @@ class AccountFlows {
 
   /// === HANDLERS === ///
 
-  /// - Update State Profile after Success Change Phone or Email
-  ///
-  /// [refresh] re-reads `/profile/info` afterwards. Off for the phone change:
-  /// right after `PUT /profile/update` that read can still return the old
-  /// number and would overwrite the new one on Edit Profile.
+  /// - Update State Profile after Success Change Email
   static Future<void> onChangedProfile(
     BuildContext context,
-    DataMap data, {
-    bool refresh = true,
-  }) async {
+    DataMap data,
+  ) async {
     /// 1. Update State Profile with state.result
     /// 2. Show Info
     /// 3. Back to Edit Profile Page
     ///
 
-    final _bloc = context.read<ProfileBloc>()
-      ..add(ProfileEvent.updateProfilePhoneOrEmail(data));
-    if (refresh) _bloc.add(ProfileEvent.getProfile());
+    context.read<ProfileBloc>()
+      ..add(ProfileEvent.updateProfilePhoneOrEmail(data))
+      ..add(ProfileEvent.getProfile());
 
     await getIt<FlushbarHelper>()
         .showNormalFlushbar(
@@ -113,43 +108,9 @@ class AccountFlows {
     context.pushNamed(RouteNames.editProfilePage);
   }
 
-  /// 3. Goto Page Change Phone Number (no OTP)
-  static void goToNewPhonePage(BuildContext context) {
-    context.pushNamed(RouteNames.newPhoneNumberPage);
-  }
-
-  /// 3b. Save the new phone through `PUT /profile/phone {phone}` - a phone
-  /// change needs no OTP (PRD-020).
-  ///
-  /// Not routed through `ProfileEvent.updateProfile`: that event's
-  /// `changeProfile` action would trigger the Edit Profile page listener
-  /// (success toast + pop) underneath this page.
-  static Future<void> changePhone(BuildContext context, String phone) async {
-    final _phone = VerifyFlows.e164(phone);
-
-    getIt<LoadingHelper>().turnOnLoading();
-
-    final _result = await getIt<ChangePhoneUc>().call(_phone);
-
-    getIt<LoadingHelper>().turnOffLoading();
-
-    if (!context.mounted) return;
-
-    await _result.fold(
-      (_l) => getIt<FlushbarHelper>().showErrorFlushbar(
-        context: context,
-        message: _l.error.message,
-      ),
-      // Use the number that was sent: the server accepted it, and its
-      // response (or an immediate `/profile/info`) may still carry the old
-      // one. The next profile fetch reads the saved number anyway.
-      (_) => onChangedProfile(context, {
-        'data': {'phone': _phone},
-      }, refresh: false),
-    );
-  }
-
-  /// 4. Goto Page Verify Change Email
+  /// 3. Goto Page Verify Change Email
+  /// (The phone is edited on Edit Profile itself - see
+  /// `ProfileEditFlows.save`, PRD-021.)
   static void goToNewEmailPage(BuildContext context) {
     context.pushNamed(RouteNames.newEmailPage);
   }

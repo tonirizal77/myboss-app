@@ -79,18 +79,6 @@ class UpdateProfileUc extends UsecaseParams<ProfileModel, DataMap> {
   }
 }
 
-/// Param: the new phone as `+62…`.
-class ChangePhoneUc extends UsecaseParams<DataMap, String> {
-  final ProfileRepo _repository;
-
-  ChangePhoneUc(this._repository);
-
-  @override
-  ResultFuture<DataMap> call(String param) async {
-    return await _repository.changePhone(phone: param);
-  }
-}
-
 class GenerateCodeUc extends Usecase<GenCodeModel> {
   final ProfileRepo _repository;
 

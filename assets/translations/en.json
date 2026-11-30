@@ -283,10 +283,10 @@
   "edit_profile": {
     "title": "Edit Profile",
     "success": "Profile successfully updated!",
-    "new_phone_title": "New Phone Number",
+    "phone_updated": "Phone number updated!",
     "new_email_title": "New Email",
     "email_label": "Email",
-    "error_phone_same": "Numbers cannot be the same",
+    "error_phone_required": "Phone number is required",
     "error_email_required": "Email is required",
     "error_email_same": "Email cannot be the same",
     "error_email_invalid": "Email is not valid"

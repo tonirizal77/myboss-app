@@ -101,7 +101,7 @@ final class Endpoints {
   /// === Profile › Update Email === ///
   /// Two steps on the same paths: verify the old email (answers with
   /// `data.reset_token`), then verify the new email with that token.
-  /// (The phone is changed without OTP - see [changePhoneProfile].)
+  /// (The phone is changed without OTP - see [updateProfile].)
   ///
   /// POST Send Verification
   /// Old email : { "old_email": "oldEmail@example.com" }
@@ -122,13 +122,9 @@ final class Endpoints {
   /// GET Get Avatar list
   static const String avatarList = "/customer/avatar/list";
 
-  /// PUT Update Profile (nama and avatar)
-  /// Params: { "avatar_id": 1, "name": "Olsera Indonesia" }
+  /// PUT Update Profile (name, avatar and phone - no OTP, PRD-021)
+  /// Params: { "avatar_id": 1, "name": "Olsera Indonesia", "phone": "+628xxxxxxxxxx" }
   static const String updateProfile = "/profile/update";
-
-  /// PUT Update Profile Phone - no OTP (PRD-020)
-  /// Params: { "phone": "+628xxxxxxxxxx" }
-  static const String changePhoneProfile = "/profile/phone";
 
   /// GET Get Data Profile
   /// Params: ?cart_v2=1

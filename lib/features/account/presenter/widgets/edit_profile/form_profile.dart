@@ -12,11 +12,39 @@ class _FormProfileState extends State<FormProfile> {
   final _phone = TextEditingController();
   final _email = TextEditingController();
 
+  final _fieldKeyPhone = GlobalKey<FormFieldState<dynamic>>();
+
+  /// The account already has a phone: it can be changed but not cleared.
+  late final bool _hasPhone;
+
   @override
   void initState() {
     super.initState();
 
     _name.text = ProfileEditFlows.formData.name;
+    // Start with the full `+62…` number: IntlMobileField detects the country
+    // from a leading `+` and strips the dial code itself. A bare national
+    // number makes it fall back to the first country in its list
+    // (Afghanistan +93) instead of `initialCountryCode`.
+    final _national = ProfileEditFlows.nationalNumber(
+      ProfileEditFlows.formData.phone,
+    );
+    _phone.text = _national.isEmpty ? '' : '+62$_national';
+    _hasPhone = _national.isNotEmpty;
+  }
+
+  /// Phone edited in place (PRD-021) - Save sends it, no OTP.
+  void _onPhone(String completeNumber) {
+    final _isEmpty = _phone.text.trim().isEmpty;
+    final _isValid = _isEmpty
+        ? !_hasPhone
+        : (_fieldKeyPhone.currentState?.validate() ?? false);
+
+    ProfileEditFlows.updatePhone(
+      context,
+      phone: _isEmpty ? '' : completeNumber,
+      isValid: _isValid,
+    );
   }
 
   @override
@@ -28,16 +56,11 @@ class _FormProfileState extends State<FormProfile> {
       },
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
-          // Phone / email come from the profile (read-only here).
-          final _maskedPhone = getIt<GeneralHelper>().maskPhone(
-            state.profile.phone,
-            isMaskContact: AppSetting.isMaskContact.value,
-          );
+          // Email comes from the profile (read-only here, changed with OTP).
           final _maskedEmail = getIt<GeneralHelper>().maskEmail(
             state.profile.email,
             isMaskContact: AppSetting.isMaskContact.value,
           );
-          if (_phone.text != _maskedPhone) _phone.text = _maskedPhone;
           if (_email.text != _maskedEmail) _email.text = _maskedEmail;
 
           return Padding(
@@ -54,11 +77,16 @@ class _FormProfileState extends State<FormProfile> {
                 ),
                 const SizedBox(height: 16),
 
-                /// Phone number (changed directly, no OTP)
-                _readOnlyField(
-                  label: LocaleKeys.label_phone.tr(),
+                /// Phone number (edited in place, saved with Save, no OTP)
+                NormalPhoneField(
+                  formFieldKey: _fieldKeyPhone,
                   controller: _phone,
-                  onEdit: () => AccountFlows.goToNewPhonePage(context),
+                  label: LocaleKeys.label_phone.tr(),
+                  onChanged: (value) => _onPhone(value.completeNumber),
+                  validator: (value) =>
+                      _hasPhone && (value?.number.trim().isEmpty ?? true)
+                      ? LocaleKeys.edit_profile_error_phone_required.tr()
+                      : null,
                 ),
                 const SizedBox(height: 16),
 

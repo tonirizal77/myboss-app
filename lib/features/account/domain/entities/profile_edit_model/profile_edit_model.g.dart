@@ -12,7 +12,14 @@ _ProfileEditModel _$ProfileEditModelFromJson(Map<String, dynamic> json) =>
           ? const AvatarsModel()
           : AvatarsModel.fromJson(json['avatar'] as Map<String, dynamic>),
       name: json['name'] as String? ?? "",
+      phone: json['phone'] as String? ?? "",
+      isPhoneValid: json['is_phone_valid'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$ProfileEditModelToJson(_ProfileEditModel instance) =>
-    <String, dynamic>{'avatar': instance.avatar, 'name': instance.name};
+    <String, dynamic>{
+      'avatar': instance.avatar,
+      'name': instance.name,
+      'phone': instance.phone,
+      'is_phone_valid': instance.isPhoneValid,
+    };

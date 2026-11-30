@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileEditModel {
 
- AvatarsModel get avatar; String get name;
+ AvatarsModel get avatar; String get name;/// Phone typed on Edit Profile (`+62…`, empty = none).
+ String get phone;/// False while the typed phone is invalid - Save is disabled then.
+ bool get isPhoneValid;
 /// Create a copy of ProfileEditModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +30,16 @@ $ProfileEditModelCopyWith<ProfileEditModel> get copyWith => _$ProfileEditModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEditModel&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.name, name) || other.name == name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEditModel&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.isPhoneValid, isPhoneValid) || other.isPhoneValid == isPhoneValid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,avatar,name);
+int get hashCode => Object.hash(runtimeType,avatar,name,phone,isPhoneValid);
 
 @override
 String toString() {
-  return 'ProfileEditModel(avatar: $avatar, name: $name)';
+  return 'ProfileEditModel(avatar: $avatar, name: $name, phone: $phone, isPhoneValid: $isPhoneValid)';
 }
 
 
@@ -48,7 +50,7 @@ abstract mixin class $ProfileEditModelCopyWith<$Res>  {
   factory $ProfileEditModelCopyWith(ProfileEditModel value, $Res Function(ProfileEditModel) _then) = _$ProfileEditModelCopyWithImpl;
 @useResult
 $Res call({
- AvatarsModel avatar, String name
+ AvatarsModel avatar, String name, String phone, bool isPhoneValid
 });
 
 
@@ -65,11 +67,13 @@ class _$ProfileEditModelCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEditModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? avatar = null,Object? name = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? avatar = null,Object? name = null,Object? phone = null,Object? isPhoneValid = null,}) {
   return _then(_self.copyWith(
 avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as AvatarsModel,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,isPhoneValid: null == isPhoneValid ? _self.isPhoneValid : isPhoneValid // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of ProfileEditModel
@@ -163,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AvatarsModel avatar,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AvatarsModel avatar,  String name,  String phone,  bool isPhoneValid)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileEditModel() when $default != null:
-return $default(_that.avatar,_that.name);case _:
+return $default(_that.avatar,_that.name,_that.phone,_that.isPhoneValid);case _:
   return orElse();
 
 }
@@ -184,10 +188,10 @@ return $default(_that.avatar,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AvatarsModel avatar,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AvatarsModel avatar,  String name,  String phone,  bool isPhoneValid)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileEditModel():
-return $default(_that.avatar,_that.name);case _:
+return $default(_that.avatar,_that.name,_that.phone,_that.isPhoneValid);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +208,10 @@ return $default(_that.avatar,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AvatarsModel avatar,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AvatarsModel avatar,  String name,  String phone,  bool isPhoneValid)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileEditModel() when $default != null:
-return $default(_that.avatar,_that.name);case _:
+return $default(_that.avatar,_that.name,_that.phone,_that.isPhoneValid);case _:
   return null;
 
 }
@@ -219,11 +223,15 @@ return $default(_that.avatar,_that.name);case _:
 
 @JsonSerializable(fieldRename: FieldRename.snake)
 class _ProfileEditModel implements ProfileEditModel {
-  const _ProfileEditModel({this.avatar = const AvatarsModel(), this.name = ""});
+  const _ProfileEditModel({this.avatar = const AvatarsModel(), this.name = "", this.phone = "", this.isPhoneValid = true});
   factory _ProfileEditModel.fromJson(Map<String, dynamic> json) => _$ProfileEditModelFromJson(json);
 
 @override@JsonKey() final  AvatarsModel avatar;
 @override@JsonKey() final  String name;
+/// Phone typed on Edit Profile (`+62…`, empty = none).
+@override@JsonKey() final  String phone;
+/// False while the typed phone is invalid - Save is disabled then.
+@override@JsonKey() final  bool isPhoneValid;
 
 /// Create a copy of ProfileEditModel
 /// with the given fields replaced by the non-null parameter values.
@@ -238,16 +246,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEditModel&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.name, name) || other.name == name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEditModel&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.isPhoneValid, isPhoneValid) || other.isPhoneValid == isPhoneValid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,avatar,name);
+int get hashCode => Object.hash(runtimeType,avatar,name,phone,isPhoneValid);
 
 @override
 String toString() {
-  return 'ProfileEditModel(avatar: $avatar, name: $name)';
+  return 'ProfileEditModel(avatar: $avatar, name: $name, phone: $phone, isPhoneValid: $isPhoneValid)';
 }
 
 
@@ -258,7 +266,7 @@ abstract mixin class _$ProfileEditModelCopyWith<$Res> implements $ProfileEditMod
   factory _$ProfileEditModelCopyWith(_ProfileEditModel value, $Res Function(_ProfileEditModel) _then) = __$ProfileEditModelCopyWithImpl;
 @override @useResult
 $Res call({
- AvatarsModel avatar, String name
+ AvatarsModel avatar, String name, String phone, bool isPhoneValid
 });
 
 
@@ -275,11 +283,13 @@ class __$ProfileEditModelCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEditModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? avatar = null,Object? name = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? avatar = null,Object? name = null,Object? phone = null,Object? isPhoneValid = null,}) {
   return _then(_ProfileEditModel(
 avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as AvatarsModel,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,isPhoneValid: null == isPhoneValid ? _self.isPhoneValid : isPhoneValid // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

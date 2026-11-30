@@ -17,12 +17,6 @@ final class RouteAccount {
     ),
 
     GoRoute(
-      path: "/${RouteNames.newPhoneNumberPage}",
-      name: RouteNames.newPhoneNumberPage,
-      builder: (context, state) => const ChangeNewPhonePage(),
-    ),
-
-    GoRoute(
       path: "/${RouteNames.newEmailPage}",
       name: RouteNames.newEmailPage,
       builder: (context, state) => const ChangeNewEmailPage(),

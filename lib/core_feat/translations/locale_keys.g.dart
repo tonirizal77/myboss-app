@@ -249,10 +249,10 @@ abstract class  LocaleKeys {
   static const verify = 'verify';
   static const edit_profile_title = 'edit_profile.title';
   static const edit_profile_success = 'edit_profile.success';
-  static const edit_profile_new_phone_title = 'edit_profile.new_phone_title';
+  static const edit_profile_phone_updated = 'edit_profile.phone_updated';
   static const edit_profile_new_email_title = 'edit_profile.new_email_title';
   static const edit_profile_email_label = 'edit_profile.email_label';
-  static const edit_profile_error_phone_same = 'edit_profile.error_phone_same';
+  static const edit_profile_error_phone_required = 'edit_profile.error_phone_required';
   static const edit_profile_error_email_required = 'edit_profile.error_email_required';
   static const edit_profile_error_email_same = 'edit_profile.error_email_same';
   static const edit_profile_error_email_invalid = 'edit_profile.error_email_invalid';

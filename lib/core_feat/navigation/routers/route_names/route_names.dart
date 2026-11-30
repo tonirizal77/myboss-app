@@ -18,7 +18,6 @@ class RouteNames {
 
   static const String changeVerifyPage = 'change-verify';
 
-  static const String newPhoneNumberPage = 'new-phone-number';
   static const String newEmailPage = 'new-email';
 
   /// Generic Verification
