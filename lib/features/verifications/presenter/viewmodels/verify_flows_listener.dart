@@ -105,12 +105,8 @@ class VerifyFlowsListener {
           await UserFlows.goToMainPage(context);
         } else if (_fromPage == .register) {
           await UserFlows.goToMainPage(context);
-        } else if (_fromPage == .changeNumber) {
-          AccountFlows.goToNewPhonePage(context);
         } else if (_fromPage == .changeEmail) {
           AccountFlows.goToNewEmailPage(context);
-        } else if (_fromPage == .changeNewNumber) {
-          await AccountFlows.onChangedProfile(context, state.result);
         } else if (_fromPage == .changeNewEmail) {
           await AccountFlows.onChangedProfile(context, state.result);
         }

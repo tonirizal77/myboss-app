@@ -30,6 +30,11 @@ class ProfileRepoImpl implements ProfileRepo {
   }
 
   @override
+  ResultFuture<DataMap> changePhone({required String phone}) async {
+    return await _remoteData.changePhone(phone: phone);
+  }
+
+  @override
   ResultFuture<GenCodeModel> generateCode() async {
     final _result = await _remoteData.generateCode();
 

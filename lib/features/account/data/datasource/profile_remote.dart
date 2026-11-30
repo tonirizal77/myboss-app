@@ -10,6 +10,9 @@ abstract class ProfileRemote {
 
   ResultFuture<ProfileModel> updateProfile({required DataMap param});
 
+  /// `PUT /profile/phone` - no OTP (PRD-020).
+  ResultFuture<DataMap> changePhone({required String phone});
+
   ResultFuture<GenCodeModel> generateCode();
 }
 
@@ -57,6 +60,18 @@ class ProfileRemoteImpl implements ProfileRemote {
         return Left(Failures(error: Error(message: "Parse Error : $e")));
       }
     });
+  }
+
+  @override
+  ResultFuture<DataMap> changePhone({required String phone}) async {
+    final resp = await DioPut.call(
+      url: Endpoints.changePhoneProfile,
+      body: {'phone': phone},
+    );
+
+    // The app does not read the response: the caller keeps the number it
+    // sent (see `AccountFlows.changePhone`).
+    return resp.fold((_l) => Left(_l), (_r) => Right(_r));
   }
 
   @override

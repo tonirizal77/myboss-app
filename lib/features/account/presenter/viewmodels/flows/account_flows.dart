@@ -118,24 +118,18 @@ class AccountFlows {
     context.pushNamed(RouteNames.newPhoneNumberPage);
   }
 
-  /// 3b. Save the new phone straight through `PUT /profile/update` - a
-  /// phone change needs no OTP. Name / avatar are resent from the saved
-  /// profile (not the unsaved Edit Profile form) so only the phone changes.
+  /// 3b. Save the new phone through `PUT /profile/phone {phone}` - a phone
+  /// change needs no OTP (PRD-020).
   ///
-  /// Calls the usecase directly instead of `ProfileEvent.updateProfile`:
-  /// that event's `changeProfile` action would trigger the Edit Profile
-  /// page listener (success toast + pop) underneath this page.
-  // TODO(backend): confirm `/profile/update` accepts `phone`.
+  /// Not routed through `ProfileEvent.updateProfile`: that event's
+  /// `changeProfile` action would trigger the Edit Profile page listener
+  /// (success toast + pop) underneath this page.
   static Future<void> changePhone(BuildContext context, String phone) async {
     final _phone = VerifyFlows.e164(phone);
 
     getIt<LoadingHelper>().turnOnLoading();
 
-    final _result = await getIt<UpdateProfileUc>().call({
-      'name': profile.name,
-      'avatar_id': profile.avatarId,
-      'phone': _phone,
-    });
+    final _result = await getIt<ChangePhoneUc>().call(_phone);
 
     getIt<LoadingHelper>().turnOffLoading();
 

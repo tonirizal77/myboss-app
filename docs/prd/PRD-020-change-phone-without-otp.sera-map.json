@@ -14,7 +14,8 @@
         {"id": "24c09605-a287-4493-ada8-3eb6b0694382", "key": "MYB-736", "title": "Edit Profile: tombol edit HP langsung ke halaman nomor baru (tanpa OTP)", "deadline": "2026-11-27"},
         {"id": "08c26e2b-cad6-4a97-8a7d-1dee8be8f18f", "key": "MYB-735", "title": "Halaman nomor baru: simpan via PUT /profile/update (AccountFlows.changePhone), validasi & batal", "deadline": "2026-11-27"},
         {"id": "ff04b779-5d6a-4efc-9980-9c33d1667df6", "key": "MYB-734", "title": "Verifikasi analyze + test, PRD-020 dan Sera mapping", "deadline": "2026-11-27"},
-        {"id": "5cd5fa33-0322-405d-9161-fc023370ef62", "key": "MYB-756", "title": "Nomor HP baru belum tampil di Edit Profile setelah simpan", "deadline": "2026-11-30"}
+        {"id": "5cd5fa33-0322-405d-9161-fc023370ef62", "key": "MYB-756", "title": "Nomor HP baru belum tampil di Edit Profile setelah simpan", "deadline": "2026-11-30"},
+        {"id": "21102b9c-7149-4f66-b390-0d872e0f7da7", "key": "MYB-757", "title": "Ganti nomor via PUT /profile/phone + hapus kode OTP ganti nomor", "deadline": "2026-11-30"}
       ]
     }
   ]

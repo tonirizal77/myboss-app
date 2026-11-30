@@ -11,7 +11,6 @@ _VerifyModel _$VerifyModelFromJson(Map<String, dynamic> json) => _VerifyModel(
       $enumDecodeNullable(_$FromPageEnumMap, json['from_page']) ??
       FromPage.initial,
   phone: json['phone'] as String? ?? "",
-  newPhone: json['new_phone'] as String? ?? "",
   email: json['email'] as String? ?? "",
   newEmail: json['new_email'] as String? ?? "",
   otp: json['otp'] as String? ?? "",
@@ -28,7 +27,6 @@ Map<String, dynamic> _$VerifyModelToJson(_VerifyModel instance) =>
     <String, dynamic>{
       'from_page': _$FromPageEnumMap[instance.fromPage]!,
       'phone': instance.phone,
-      'new_phone': instance.newPhone,
       'email': instance.email,
       'new_email': instance.newEmail,
       'otp': instance.otp,
@@ -42,9 +40,7 @@ const _$FromPageEnumMap = {
   FromPage.login: 'login',
   FromPage.register: 'register',
   FromPage.changeProfile: 'changeProfile',
-  FromPage.changeNumber: 'changeNumber',
   FromPage.changeEmail: 'changeEmail',
-  FromPage.changeNewNumber: 'changeNewNumber',
   FromPage.changeNewEmail: 'changeNewEmail',
   FromPage.deleteAccount: 'deleteAccount',
 };

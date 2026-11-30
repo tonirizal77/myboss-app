@@ -11,7 +11,6 @@ abstract class VerifyModel with _$VerifyModel {
   const factory VerifyModel({
     @Default(FromPage.initial) FromPage fromPage,
     @Default("") String phone,
-    @Default("") String newPhone,
     @Default("") String email,
     @Default("") String newEmail,
     @Default("") String otp,

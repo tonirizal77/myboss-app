@@ -10,6 +10,8 @@ abstract class ProfileRepo {
 
   ResultFuture<ProfileModel> updateProfile({required DataMap param});
 
+  ResultFuture<DataMap> changePhone({required String phone});
+
   ResultFuture<GenCodeModel> generateCode();
 }
 

@@ -10,17 +10,10 @@ void main() {
     for (final page in [
       FromPage.login,
       FromPage.register,
-      FromPage.changeNumber,
-      FromPage.changeNewNumber,
       FromPage.changeEmail,
       FromPage.deleteAccount,
     ]) {
-      final data = VerifyModel(
-        fromPage: page,
-        phone: phone,
-        newPhone: '+62811',
-        email: email,
-      );
+      final data = VerifyModel(fromPage: page, phone: phone, email: email);
       expect(data.channel, VerifyChannel.email, reason: '$page');
       expect(data.isEmailChannel, isTrue, reason: '$page');
       expect(data.otpTarget, email, reason: '$page');

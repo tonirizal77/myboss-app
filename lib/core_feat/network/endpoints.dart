@@ -98,24 +98,10 @@ final class Endpoints {
   /// Authorization : {{user_bearer}}
   /// ============================================================ ///
 
-  /// === Profile › Update Phone === ///
-  /// Two steps on the same paths: verify the old phone (answers with
-  /// `data.reset_token`), then verify the new phone with that token.
-  /// `type` is always `whatsapp`; phones are sent as `+62…`.
-  ///
-  /// POST Send Verification
-  /// Old phone : { "old_phone": "+628xxxxxxxxxx", "type": "whatsapp" }
-  /// New phone : { "reset_token": "368ZY3DN6P", "new_phone": "+628xxxxxxxxxx", "type": "whatsapp" }
-  static const String changePhoneSendOtp = "/profile/phone/send-verification";
-
-  /// POST Verify Token
-  /// Old phone : { "old_phone": "+628xxxxxxxxxx", "type": "whatsapp", "token": "9999" }
-  /// New phone : { "new_phone": "+628xxxxxxxxxx", "type": "whatsapp", "token": "9999" }
-  static const String changePhoneVerifyOtp =
-      "/profile/phone/verify-verification";
-
   /// === Profile › Update Email === ///
-  /// Same two-step flow as [changePhoneSendOtp] / [changePhoneVerifyOtp].
+  /// Two steps on the same paths: verify the old email (answers with
+  /// `data.reset_token`), then verify the new email with that token.
+  /// (The phone is changed without OTP - see [changePhoneProfile].)
   ///
   /// POST Send Verification
   /// Old email : { "old_email": "oldEmail@example.com" }
@@ -136,9 +122,13 @@ final class Endpoints {
   /// GET Get Avatar list
   static const String avatarList = "/customer/avatar/list";
 
-  /// PUT Update Profile
+  /// PUT Update Profile (nama and avatar)
   /// Params: { "avatar_id": 1, "name": "Olsera Indonesia" }
   static const String updateProfile = "/profile/update";
+
+  /// PUT Update Profile Phone - no OTP (PRD-020)
+  /// Params: { "phone": "+628xxxxxxxxxx" }
+  static const String changePhoneProfile = "/profile/phone";
 
   /// GET Get Data Profile
   /// Params: ?cart_v2=1

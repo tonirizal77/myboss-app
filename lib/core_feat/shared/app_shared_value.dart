@@ -25,9 +25,7 @@ enum FromPage {
   login,
   register,
   changeProfile,
-  changeNumber,
   changeEmail,
-  changeNewNumber,
   changeNewEmail,
   deleteAccount,
 }

@@ -64,22 +64,7 @@ class VerifyFlows {
     );
   }
 
-  /// 4. Verify Initial New Phone
-  static void verifyNewPhone(
-    BuildContext context, {
-    required String phone,
-    required FromPage fromPage,
-  }) {
-    // - Verify Event Initial Data
-    // - and then Goto Verifications Page with listener
-    context.read<VerifyBloc>().add(
-      VerifyEvent.initial(
-        verifyData.copyWith(newPhone: phone, fromPage: fromPage),
-      ),
-    );
-  }
-
-  /// 4. Verify Initial New Phone
+  /// 4. Verify Initial New Email
   static void verifyNewEmail(
     BuildContext context, {
     required String email,
@@ -151,13 +136,11 @@ class VerifyFlows {
 
   /// === OTP ===
   ///
-  /// Every OTP goes to the account email (PRD-018). For a phone change the
-  /// backend sends the code of both steps to the email on file.
-  // TODO(backend): confirm `type: email` on /profile/phone/* (PRD-018).
-  static const String _otpChannel = 'email';
+  /// Every OTP goes to the account email (PRD-018). A phone change needs no
+  /// OTP: it is saved by `AccountFlows.changePhone` (PRD-020).
 
-  /// `data.reset_token` returned by verifying the old phone/email; required
-  /// to request the OTP for the new one.
+  /// `data.reset_token` returned by verifying the old email; required to
+  /// request the OTP for the new one.
   static String get _resetToken =>
       getIt<VerifyBloc>().state.result['data']?['reset_token']?.toString() ??
       "";
@@ -194,24 +177,10 @@ class VerifyFlows {
         },
         url: Endpoints.signUpSendCode,
       );
-    } else if (_fromPage == FromPage.changeNumber) {
-      _param = ParamOtp(
-        body: {'old_phone': e164(verifyData.phone), 'type': _otpChannel},
-        url: Endpoints.changePhoneSendOtp,
-      );
     } else if (_fromPage == FromPage.changeEmail) {
       _param = ParamOtp(
         body: {'old_email': verifyData.email},
         url: Endpoints.changeEmailSendOtp,
-      );
-    } else if (_fromPage == FromPage.changeNewNumber) {
-      _param = ParamOtp(
-        body: {
-          'reset_token': _resetToken,
-          'new_phone': e164(verifyData.newPhone),
-          'type': _otpChannel,
-        },
-        url: Endpoints.changePhoneSendOtp,
       );
     } else if (_fromPage == FromPage.changeNewEmail) {
       _param = ParamOtp(
@@ -228,8 +197,7 @@ class VerifyFlows {
 
     PrintHelper.printData("__param GetOtp: ${_param.toString()}");
 
-    if (_fromPage == FromPage.changeNewNumber ||
-        _fromPage == FromPage.changeNewEmail) {
+    if (_fromPage == FromPage.changeNewEmail) {
       context.read<VerifyBloc>().add(VerifyEvent.getNewOtp(_param));
     } else {
       context.read<VerifyBloc>().add(VerifyEvent.getOtp(_param));
@@ -252,28 +220,10 @@ class VerifyFlows {
         url: Endpoints.signUp,
         body: verifyData.register.signUpBody(otpCode),
       );
-    } else if (_fromPage == FromPage.changeNumber) {
-      _param = ParamOtp(
-        url: Endpoints.changePhoneVerifyOtp,
-        body: {
-          'old_phone': e164(verifyData.phone),
-          'type': _otpChannel,
-          'token': otpCode,
-        },
-      );
     } else if (_fromPage == FromPage.changeEmail) {
       _param = ParamOtp(
         url: Endpoints.changeEmailVerifyOtp,
         body: {'old_email': verifyData.email, 'token': otpCode},
-      );
-    } else if (_fromPage == FromPage.changeNewNumber) {
-      _param = ParamOtp(
-        url: Endpoints.changePhoneVerifyOtp,
-        body: {
-          'new_phone': e164(verifyData.newPhone),
-          'type': _otpChannel,
-          'token': otpCode,
-        },
       );
     } else if (_fromPage == FromPage.changeNewEmail) {
       _param = ParamOtp(

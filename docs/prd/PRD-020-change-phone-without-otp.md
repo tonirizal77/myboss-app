@@ -17,15 +17,14 @@ Mengganti nomor HP di Edit Profile saat ini butuh dua kali OTP: verifikasi nomor
 
 ## Keputusan & Asumsi
 
-1. Nomor baru disimpan lewat `PUT /profile/update` dengan field `phone` (format `+62…`). Nama dan `avatar_id` dikirim ulang dari profile yang tersimpan, bukan dari form Edit Profile yang belum disimpan.
-2. (asumsi) Backend `/profile/update` menerima field `phone` — ditandai `TODO(backend)` sampai dikonfirmasi.
-3. Kode OTP ganti nomor (`FromPage.changeNumber` / `changeNewNumber`, endpoint `/profile/phone/*`) tidak dihapus dulu, hanya tidak dipanggil, sampai backend mengonfirmasi poin 2.
+1. Nomor baru disimpan lewat endpoint khusus `PUT /profile/phone` dengan body `{ "phone": "+62…" }` (`Endpoints.changePhoneProfile`, `ChangePhoneUc`). Awalnya lewat `PUT /profile/update` (kirim ulang nama + `avatar_id`); diganti setelah backend menyediakan endpoint ini (MYB-757).
+2. Terkonfirmasi: backend menyimpan nomor tanpa OTP.
+3. Kode OTP ganti nomor (`FromPage.changeNumber` / `changeNewNumber`, `VerifyModel.newPhone`, endpoint `/profile/phone/send-verification` & `verify-verification` beserta mock-nya) sudah dihapus (MYB-757).
 4. Batal di halaman nomor baru kembali ke Edit Profile (sebelumnya ke halaman utama).
 
 ## Out of Scope
 
 - Mengubah flow ganti email.
-- Menghapus endpoint/kode OTP ganti nomor.
 - Perubahan backend.
 
 ## Target Selesai
@@ -40,14 +39,15 @@ Sebagai member MyBoss, saya ingin mengganti nomor HP di profile tanpa verifikasi
 
 **Acceptance Criteria:**
 - Ikon edit nomor HP di Edit Profile langsung membuka halaman "New Phone Number", tanpa halaman verifikasi/OTP.
-- Simpan memanggil `PUT /profile/update` dengan `phone` `+62…`; sukses → pesan sukses, nomor baru langsung tampil di Edit Profile (dari nomor yang dikirim, tanpa refresh `/profile/info` yang bisa masih membawa nomor lama), kembali ke Edit Profile; gagal → pesan error dari server, tetap di halaman.
+- Simpan memanggil `PUT /profile/phone` dengan `{phone: "+62…"}`; sukses → pesan sukses, nomor baru langsung tampil di Edit Profile (dari nomor yang dikirim, tanpa refresh `/profile/info` yang bisa masih membawa nomor lama), kembali ke Edit Profile; gagal → pesan error dari server, tetap di halaman.
 - Nomor yang sama dengan nomor sekarang ditolak (`edit_profile.error_phone_same`); Simpan nonaktif selama nomor kosong/tidak valid.
 - Batal kembali ke Edit Profile.
 - Halaman Edit Profile di bawahnya tidak ikut tertutup/menampilkan toast saat nomor disimpan.
 - `flutter analyze` bersih dan `flutter test` lulus.
 
-**Task breakdown (4):**
+**Task breakdown (5):**
 1. Edit Profile: tombol edit HP langsung ke halaman nomor baru (tanpa OTP)
 2. Halaman nomor baru: simpan via PUT /profile/update (AccountFlows.changePhone), validasi & batal
 3. Verifikasi analyze + test, PRD-020 dan Sera mapping
 4. Nomor HP baru belum tampil di Edit Profile setelah simpan (bug)
+5. Ganti nomor via PUT /profile/phone + hapus kode OTP ganti nomor

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VerifyModel {
 
- FromPage get fromPage; String get phone; String get newPhone; String get email; String get newEmail; String get otp; String get newOtp; ReasonModel get reason; RegistrationModel get register;
+ FromPage get fromPage; String get phone; String get email; String get newEmail; String get otp; String get newOtp; ReasonModel get reason; RegistrationModel get register;
 /// Create a copy of VerifyModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $VerifyModelCopyWith<VerifyModel> get copyWith => _$VerifyModelCopyWithImpl<Veri
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyModel&&(identical(other.fromPage, fromPage) || other.fromPage == fromPage)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.newPhone, newPhone) || other.newPhone == newPhone)&&(identical(other.email, email) || other.email == email)&&(identical(other.newEmail, newEmail) || other.newEmail == newEmail)&&(identical(other.otp, otp) || other.otp == otp)&&(identical(other.newOtp, newOtp) || other.newOtp == newOtp)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.register, register) || other.register == register));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyModel&&(identical(other.fromPage, fromPage) || other.fromPage == fromPage)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.newEmail, newEmail) || other.newEmail == newEmail)&&(identical(other.otp, otp) || other.otp == otp)&&(identical(other.newOtp, newOtp) || other.newOtp == newOtp)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.register, register) || other.register == register));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fromPage,phone,newPhone,email,newEmail,otp,newOtp,reason,register);
+int get hashCode => Object.hash(runtimeType,fromPage,phone,email,newEmail,otp,newOtp,reason,register);
 
 @override
 String toString() {
-  return 'VerifyModel(fromPage: $fromPage, phone: $phone, newPhone: $newPhone, email: $email, newEmail: $newEmail, otp: $otp, newOtp: $newOtp, reason: $reason, register: $register)';
+  return 'VerifyModel(fromPage: $fromPage, phone: $phone, email: $email, newEmail: $newEmail, otp: $otp, newOtp: $newOtp, reason: $reason, register: $register)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $VerifyModelCopyWith<$Res>  {
   factory $VerifyModelCopyWith(VerifyModel value, $Res Function(VerifyModel) _then) = _$VerifyModelCopyWithImpl;
 @useResult
 $Res call({
- FromPage fromPage, String phone, String newPhone, String email, String newEmail, String otp, String newOtp, ReasonModel reason, RegistrationModel register
+ FromPage fromPage, String phone, String email, String newEmail, String otp, String newOtp, ReasonModel reason, RegistrationModel register
 });
 
 
@@ -65,11 +65,10 @@ class _$VerifyModelCopyWithImpl<$Res>
 
 /// Create a copy of VerifyModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? fromPage = null,Object? phone = null,Object? newPhone = null,Object? email = null,Object? newEmail = null,Object? otp = null,Object? newOtp = null,Object? reason = null,Object? register = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? fromPage = null,Object? phone = null,Object? email = null,Object? newEmail = null,Object? otp = null,Object? newOtp = null,Object? reason = null,Object? register = null,}) {
   return _then(_self.copyWith(
 fromPage: null == fromPage ? _self.fromPage : fromPage // ignore: cast_nullable_to_non_nullable
 as FromPage,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,newPhone: null == newPhone ? _self.newPhone : newPhone // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,newEmail: null == newEmail ? _self.newEmail : newEmail // ignore: cast_nullable_to_non_nullable
 as String,otp: null == otp ? _self.otp : otp // ignore: cast_nullable_to_non_nullable
@@ -179,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( FromPage fromPage,  String phone,  String newPhone,  String email,  String newEmail,  String otp,  String newOtp,  ReasonModel reason,  RegistrationModel register)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( FromPage fromPage,  String phone,  String email,  String newEmail,  String otp,  String newOtp,  ReasonModel reason,  RegistrationModel register)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VerifyModel() when $default != null:
-return $default(_that.fromPage,_that.phone,_that.newPhone,_that.email,_that.newEmail,_that.otp,_that.newOtp,_that.reason,_that.register);case _:
+return $default(_that.fromPage,_that.phone,_that.email,_that.newEmail,_that.otp,_that.newOtp,_that.reason,_that.register);case _:
   return orElse();
 
 }
@@ -200,10 +199,10 @@ return $default(_that.fromPage,_that.phone,_that.newPhone,_that.email,_that.newE
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( FromPage fromPage,  String phone,  String newPhone,  String email,  String newEmail,  String otp,  String newOtp,  ReasonModel reason,  RegistrationModel register)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( FromPage fromPage,  String phone,  String email,  String newEmail,  String otp,  String newOtp,  ReasonModel reason,  RegistrationModel register)  $default,) {final _that = this;
 switch (_that) {
 case _VerifyModel():
-return $default(_that.fromPage,_that.phone,_that.newPhone,_that.email,_that.newEmail,_that.otp,_that.newOtp,_that.reason,_that.register);case _:
+return $default(_that.fromPage,_that.phone,_that.email,_that.newEmail,_that.otp,_that.newOtp,_that.reason,_that.register);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -220,10 +219,10 @@ return $default(_that.fromPage,_that.phone,_that.newPhone,_that.email,_that.newE
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( FromPage fromPage,  String phone,  String newPhone,  String email,  String newEmail,  String otp,  String newOtp,  ReasonModel reason,  RegistrationModel register)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( FromPage fromPage,  String phone,  String email,  String newEmail,  String otp,  String newOtp,  ReasonModel reason,  RegistrationModel register)?  $default,) {final _that = this;
 switch (_that) {
 case _VerifyModel() when $default != null:
-return $default(_that.fromPage,_that.phone,_that.newPhone,_that.email,_that.newEmail,_that.otp,_that.newOtp,_that.reason,_that.register);case _:
+return $default(_that.fromPage,_that.phone,_that.email,_that.newEmail,_that.otp,_that.newOtp,_that.reason,_that.register);case _:
   return null;
 
 }
@@ -235,12 +234,11 @@ return $default(_that.fromPage,_that.phone,_that.newPhone,_that.email,_that.newE
 
 @JsonSerializable(fieldRename: FieldRename.snake)
 class _VerifyModel implements VerifyModel {
-  const _VerifyModel({this.fromPage = FromPage.initial, this.phone = "", this.newPhone = "", this.email = "", this.newEmail = "", this.otp = "", this.newOtp = "", this.reason = const ReasonModel(), this.register = const RegistrationModel()});
+  const _VerifyModel({this.fromPage = FromPage.initial, this.phone = "", this.email = "", this.newEmail = "", this.otp = "", this.newOtp = "", this.reason = const ReasonModel(), this.register = const RegistrationModel()});
   factory _VerifyModel.fromJson(Map<String, dynamic> json) => _$VerifyModelFromJson(json);
 
 @override@JsonKey() final  FromPage fromPage;
 @override@JsonKey() final  String phone;
-@override@JsonKey() final  String newPhone;
 @override@JsonKey() final  String email;
 @override@JsonKey() final  String newEmail;
 @override@JsonKey() final  String otp;
@@ -261,16 +259,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyModel&&(identical(other.fromPage, fromPage) || other.fromPage == fromPage)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.newPhone, newPhone) || other.newPhone == newPhone)&&(identical(other.email, email) || other.email == email)&&(identical(other.newEmail, newEmail) || other.newEmail == newEmail)&&(identical(other.otp, otp) || other.otp == otp)&&(identical(other.newOtp, newOtp) || other.newOtp == newOtp)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.register, register) || other.register == register));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyModel&&(identical(other.fromPage, fromPage) || other.fromPage == fromPage)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.newEmail, newEmail) || other.newEmail == newEmail)&&(identical(other.otp, otp) || other.otp == otp)&&(identical(other.newOtp, newOtp) || other.newOtp == newOtp)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.register, register) || other.register == register));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fromPage,phone,newPhone,email,newEmail,otp,newOtp,reason,register);
+int get hashCode => Object.hash(runtimeType,fromPage,phone,email,newEmail,otp,newOtp,reason,register);
 
 @override
 String toString() {
-  return 'VerifyModel(fromPage: $fromPage, phone: $phone, newPhone: $newPhone, email: $email, newEmail: $newEmail, otp: $otp, newOtp: $newOtp, reason: $reason, register: $register)';
+  return 'VerifyModel(fromPage: $fromPage, phone: $phone, email: $email, newEmail: $newEmail, otp: $otp, newOtp: $newOtp, reason: $reason, register: $register)';
 }
 
 
@@ -281,7 +279,7 @@ abstract mixin class _$VerifyModelCopyWith<$Res> implements $VerifyModelCopyWith
   factory _$VerifyModelCopyWith(_VerifyModel value, $Res Function(_VerifyModel) _then) = __$VerifyModelCopyWithImpl;
 @override @useResult
 $Res call({
- FromPage fromPage, String phone, String newPhone, String email, String newEmail, String otp, String newOtp, ReasonModel reason, RegistrationModel register
+ FromPage fromPage, String phone, String email, String newEmail, String otp, String newOtp, ReasonModel reason, RegistrationModel register
 });
 
 
@@ -298,11 +296,10 @@ class __$VerifyModelCopyWithImpl<$Res>
 
 /// Create a copy of VerifyModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? fromPage = null,Object? phone = null,Object? newPhone = null,Object? email = null,Object? newEmail = null,Object? otp = null,Object? newOtp = null,Object? reason = null,Object? register = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fromPage = null,Object? phone = null,Object? email = null,Object? newEmail = null,Object? otp = null,Object? newOtp = null,Object? reason = null,Object? register = null,}) {
   return _then(_VerifyModel(
 fromPage: null == fromPage ? _self.fromPage : fromPage // ignore: cast_nullable_to_non_nullable
 as FromPage,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,newPhone: null == newPhone ? _self.newPhone : newPhone // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,newEmail: null == newEmail ? _self.newEmail : newEmail // ignore: cast_nullable_to_non_nullable
 as String,otp: null == otp ? _self.otp : otp // ignore: cast_nullable_to_non_nullable

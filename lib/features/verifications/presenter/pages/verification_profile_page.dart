@@ -21,15 +21,8 @@ class _VerificationProfilePageState extends State<VerificationProfilePage> {
 
         final _data = state.verifyData;
 
-        if (_data.fromPage == FromPage.changeNumber) {
-          _changeLabelFor = [
-            LocaleKeys.label_phone.tr(),
-            getIt<GeneralHelper>().maskPhone(
-              _data.phone,
-              isMaskContact: AppSetting.isMaskContact.value,
-            ),
-          ];
-        } else if (_data.fromPage == FromPage.changeEmail) {
+        // Email only: a phone change needs no OTP (PRD-020).
+        if (_data.fromPage == FromPage.changeEmail) {
           _changeLabelFor = [
             LocaleKeys.edit_profile_email_label.tr(),
             getIt<GeneralHelper>().maskEmail(
@@ -42,14 +35,6 @@ class _VerificationProfilePageState extends State<VerificationProfilePage> {
             LocaleKeys.edit_profile_email_label.tr(),
             getIt<GeneralHelper>().maskEmail(
               _data.newEmail,
-              isMaskContact: AppSetting.isMaskContact.value,
-            ),
-          ];
-        } else if (_data.fromPage == FromPage.changeNewNumber) {
-          _changeLabelFor = [
-            LocaleKeys.label_phone.tr(),
-            getIt<GeneralHelper>().maskPhone(
-              _data.newPhone,
               isMaskContact: AppSetting.isMaskContact.value,
             ),
           ];
@@ -178,14 +163,8 @@ class _VerificationProfilePageState extends State<VerificationProfilePage> {
     BuildContext context, {
     required VerifyState state,
   }) {
-    // final _key = VerifyFlows.state.result;
-    // final _from = state.verifyData.fromPage;
-    // final _needValid = _key.isNotEmpty && (_from == FromPage.changeNewNumber);
-
     return ButtonsWidget(
       margin: EdgeInsets.symmetric(horizontal: 16),
-      // color: _needValid ? AppTheme.primary(context) : AppTheme.outline(context),
-      // disable: _needValid,
       onTap: () async {
         await VerifyFlows.getOtpCode(context);
       },
