@@ -184,9 +184,14 @@ class VerifyFlows {
         url: Endpoints.signInSendCode,
       );
     } else if (_fromPage == FromPage.register) {
-      // TODO(backend): confirm that sign-up/send accepts `email` (PRD-018).
+      // Body per Postman: {"email", "phone"}. The phone is optional
+      // (PRD-018) and left out when empty, same as `signUpBody`.
+      final _phone = e164(verifyData.register.phone);
       _param = ParamOtp(
-        body: {'email': verifyData.email},
+        body: {
+          'email': verifyData.email,
+          if (_phone.isNotEmpty) 'phone': _phone,
+        },
         url: Endpoints.signUpSendCode,
       );
     } else if (_fromPage == FromPage.changeNumber) {

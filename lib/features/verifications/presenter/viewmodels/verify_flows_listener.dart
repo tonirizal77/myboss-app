@@ -31,17 +31,19 @@ class VerifyFlowsListener {
   }
 
   /// "Registration successful" once the account is created. Shown on the
-  /// root navigator: the OTP page owning the listener is gone after the
+  /// root overlay: the OTP page owning the listener is gone after the
   /// redirect to the Main Page.
-  static Future<void> _showRegisterSuccess(BuildContext context) async {
+  ///
+  /// Not a Flushbar: that is a pageless route pushed on top of the OTP page
+  /// while `goNamed(mainPage)` is still pending, so go_router removed it
+  /// together with the OTP page on the next frame and it never showed.
+  /// An overlay entry is not tied to a route and survives the page swap.
+  static void _showRegisterSuccess(BuildContext context) {
     final root = NavigatorKey.rootNavigatorKey.currentContext;
     final target = root != null && root.mounted ? root : context;
     if (!target.mounted) return;
 
-    await getIt<FlushbarHelper>().showNormalFlushbar(
-      context: target,
-      message: LocaleKeys.auth_register_success.tr(),
-    );
+    MyBossToast.success(target, LocaleKeys.auth_register_success.tr());
   }
 
   /// === Listener ===
@@ -115,7 +117,7 @@ class VerifyFlowsListener {
 
         getIt<LoadingHelper>().turnOffLoading();
 
-        if (_fromPage == .register) await _showRegisterSuccess(context);
+        if (_fromPage == .register) _showRegisterSuccess(context);
       }
     }
   }

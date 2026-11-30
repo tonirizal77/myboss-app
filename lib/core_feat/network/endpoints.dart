@@ -76,13 +76,14 @@ final class Endpoints {
   /// POST Sign up
   static const String signUp = "/account/otp/sign-up";
 
-  /// POST Sign Up Send Code
-  /// Type : 1. sms, 2. whatsapp, 3. misscall
+  /// POST Sign Up Send Code - OTP goes to the email
+  /// Params: {"email": "contoh@example.com", "phone": "+628…"} (phone optional)
   static const String signUpSendCode = "/account/otp/sign-up/send";
 
   /// === Auth › Sign In === ///
   ///
   /// POST Sign-In
+  /// Params: {"email": "contoh@example.com"}
   static const String signIn = "/account/otp/sign-in";
 
   /// POST Sign In Send Code - not in Postman, still used by `verify_flows.dart`
