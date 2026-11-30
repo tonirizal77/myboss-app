@@ -60,18 +60,23 @@ class AccountFlows {
   /// === HANDLERS === ///
 
   /// - Update State Profile after Success Change Phone or Email
+  ///
+  /// [refresh] re-reads `/profile/info` afterwards. Off for the phone change:
+  /// right after `PUT /profile/update` that read can still return the old
+  /// number and would overwrite the new one on Edit Profile.
   static Future<void> onChangedProfile(
     BuildContext context,
-    DataMap data,
-  ) async {
+    DataMap data, {
+    bool refresh = true,
+  }) async {
     /// 1. Update State Profile with state.result
     /// 2. Show Info
     /// 3. Back to Edit Profile Page
     ///
 
-    context.read<ProfileBloc>()
-      ..add(ProfileEvent.updateProfilePhoneOrEmail(data))
-      ..add(ProfileEvent.getProfile());
+    final _bloc = context.read<ProfileBloc>()
+      ..add(ProfileEvent.updateProfilePhoneOrEmail(data));
+    if (refresh) _bloc.add(ProfileEvent.getProfile());
 
     await getIt<FlushbarHelper>()
         .showNormalFlushbar(
@@ -141,9 +146,12 @@ class AccountFlows {
         context: context,
         message: _l.error.message,
       ),
-      (_r) => onChangedProfile(context, {
-        'data': {'phone': _r.phone.isNotEmpty ? _r.phone : _phone},
-      }),
+      // Use the number that was sent: the server accepted it, and its
+      // response (or an immediate `/profile/info`) may still carry the old
+      // one. The next profile fetch reads the saved number anyway.
+      (_) => onChangedProfile(context, {
+        'data': {'phone': _phone},
+      }, refresh: false),
     );
   }
 

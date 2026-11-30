@@ -40,13 +40,14 @@ Sebagai member MyBoss, saya ingin mengganti nomor HP di profile tanpa verifikasi
 
 **Acceptance Criteria:**
 - Ikon edit nomor HP di Edit Profile langsung membuka halaman "New Phone Number", tanpa halaman verifikasi/OTP.
-- Simpan memanggil `PUT /profile/update` dengan `phone` `+62…`; sukses → pesan sukses, profile di-refresh, kembali ke Edit Profile; gagal → pesan error dari server, tetap di halaman.
+- Simpan memanggil `PUT /profile/update` dengan `phone` `+62…`; sukses → pesan sukses, nomor baru langsung tampil di Edit Profile (dari nomor yang dikirim, tanpa refresh `/profile/info` yang bisa masih membawa nomor lama), kembali ke Edit Profile; gagal → pesan error dari server, tetap di halaman.
 - Nomor yang sama dengan nomor sekarang ditolak (`edit_profile.error_phone_same`); Simpan nonaktif selama nomor kosong/tidak valid.
 - Batal kembali ke Edit Profile.
 - Halaman Edit Profile di bawahnya tidak ikut tertutup/menampilkan toast saat nomor disimpan.
 - `flutter analyze` bersih dan `flutter test` lulus.
 
-**Task breakdown (3):**
+**Task breakdown (4):**
 1. Edit Profile: tombol edit HP langsung ke halaman nomor baru (tanpa OTP)
 2. Halaman nomor baru: simpan via PUT /profile/update (AccountFlows.changePhone), validasi & batal
 3. Verifikasi analyze + test, PRD-020 dan Sera mapping
+4. Nomor HP baru belum tampil di Edit Profile setelah simpan (bug)
