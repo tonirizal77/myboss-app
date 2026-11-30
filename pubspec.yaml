@@ -4,10 +4,11 @@ description: "MyBoss (Oraimo) member app - Flutter, clean architecture."
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # Staging
-version: 1.0.1+5
+version: 1.0.1+6
 
 # Production
-# version: 1.0.1+1
+# version: 1.0.1+1 # Android
+# version: 1.0.1+1 # Ios
 
 environment:
   sdk: ^3.12.2 #">=3.10.0 <4.0.0"
