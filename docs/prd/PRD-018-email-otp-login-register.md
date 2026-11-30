@@ -25,7 +25,7 @@ Desain:
 1. Nomor HP di register opsional: kosong = valid; kalau diisi harus valid. Nomor hanya dikirim ke `sign-up` kalau diisi.
 2. Hapus akun: OTP dikirim ke email akun.
 3. (asumsi) Ubah nomor HP tetap dua langkah di endpoint yang sama (`/profile/phone/*`). Kedua OTP dikirim ke **email akun** dengan `type: email`, bukan ke nomor lama/baru.
-4. (asumsi) Backend menerima email pada: `sign-up/send` (`{email}`), `profile/phone/send-verification` (`type: email`), `customer/delete/send-otp` (`{email}`). `sign-in` dengan `{email}` sudah tercatat di `endpoints.dart`. Sisanya belum dikonfirmasi backend.
+4. `sign-up/send` terkonfirmasi lewat Postman: body `{email, phone}`, `phone` hanya dikirim bila diisi. (asumsi) Backend menerima email pada: `profile/phone/send-verification` (`type: email`), `customer/delete/send-otp` (`{email}`). `sign-in` dengan `{email}` sudah tercatat di `endpoints.dart`. Sisanya belum dikonfirmasi backend.
 5. Endpoint auth/OTP **tidak** dimasukkan ke `ServerAccess.mockOverrides`: token mock dari `sign-in`/`sign-up` akan ditolak (401) oleh endpoint server lain. Alur email diuji dengan `DATA_SOURCE=mock`; `MockServerInterceptor` mencocokkan path (bukan body), jadi file mock yang ada sudah mencakup body email.
 6. (asumsi) Link "Make a new account" / "Sign in" tetap hanya tampil di mobile seperti sekarang (tablet/desktop menampilkan Login & Register berdampingan).
 7. (asumsi) Teks persetujuan T&C di register tetap ada di bawah tombol walaupun tidak tampak di desain, sampai ada keputusan produk.
@@ -66,16 +66,19 @@ Sebagai calon member, saya ingin mendaftar dengan email sebagai akun login, dan 
 **Acceptance Criteria:**
 - Halaman register sesuai desain: urutan Name, Email (helper "It will be used to log in"), Phone number; tombol "Sign me in".
 - Tombol aktif bila nama valid (>2 karakter) dan email valid; nomor HP kosong tetap boleh, nomor terisi tapi tidak valid membuat tombol nonaktif.
-- OTP register dikirim ke email (`sign-up/send {email}`); `sign-up` mengirim data register + `otp_code`, `phone` hanya bila diisi.
+- OTP register dikirim ke email (`sign-up/send {email, phone}`); `sign-up` mengirim data register + `otp_code`. Di kedua request `phone` hanya dikirim bila diisi.
 - Halaman OTP register menampilkan email tujuan.
+- Setelah register berhasil, pesan "Registrasi berhasil" tampil di Main Page.
 - Teks tersedia dalam bahasa Indonesia dan Inggris.
 - Ada widget test validasi register (phone kosong, phone tidak valid, email tidak valid).
 
-**Task breakdown (4):**
+**Task breakdown (6):**
 1. Form register sesuai desain: urutan field, helper email, label tombol
 2. Validasi nomor HP opsional + body sign-up tanpa phone kosong
 3. OTP register ke email (VerifyFlows.verifyRegister + getOtpCode) + terjemahan en/id
 4. Widget test validasi form register
+5. Body sign-up/send {email, phone} sesuai Postman (phone opsional)
+6. Fix pesan "Registrasi berhasil" tidak tampil setelah register (Flushbar → MyBossToast)
 
 ### Story: OTP ubah profil dan hapus akun via email
 
