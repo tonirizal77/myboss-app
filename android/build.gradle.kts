@@ -19,6 +19,16 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// screen_protector skips `kotlin-android` on AGP 9+ (expects built-in Kotlin), but
+// android.builtInKotlin=false here, so its Kotlin sources would not compile.
+subprojects {
+    if (project.name == "screen_protector") {
+        plugins.withId("com.android.library") {
+            pluginManager.apply("org.jetbrains.kotlin.android")
+        }
+    }
+}
+
 // Align Kotlin JVM target with Java (17) for all plugins (e.g. screen_protector)
 subprojects {
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
