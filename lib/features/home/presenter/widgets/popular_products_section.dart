@@ -1,7 +1,8 @@
 part of 'widgets.dart';
 
 /// Popular products (`is_popular`) of the selected branch in the Home
-/// catalog carousel, for guests and members alike. Loads on first build and
+/// catalog carousel, for guests and members alike; the newest products while
+/// the branch has no popular one (PRD-022). Loads on first build and
 /// again when the branch changes; hidden while empty, loading for the first
 /// time or failed.
 class PopularProductsSection extends StatefulWidget {
@@ -28,7 +29,8 @@ class _PopularProductsSectionState extends State<PopularProductsSection> {
       listenWhen: (a, b) => a.selected?.urlId != b.selected?.urlId,
       listener: (context, _) => _load(context),
       child: BlocBuilder<PopularProductsCubit, PopularProductsState>(
-        buildWhen: (a, b) => a.items != b.items || a.stats != b.stats,
+        buildWhen: (a, b) =>
+            a.items != b.items || a.kind != b.kind || a.stats != b.stats,
         builder: (context, state) => state.items.isEmpty
             ? const SizedBox.shrink()
             : GuestCatalog(
@@ -38,8 +40,15 @@ class _PopularProductsSectionState extends State<PopularProductsSection> {
                 items: state.items,
                 // "View all N+ products": catalog total of the branch.
                 total: state.stats.products,
-                // Same title for guests and members ("Our Popular Products").
-                title: LocaleKeys.home_member_popular_title.tr(),
+                // Same title for guests and members: "Our Popular
+                // Products", or "Our Latest Products" while the branch has
+                // no popular product (PRD-022).
+                title: switch (state.kind) {
+                  HomeProductsKind.popular =>
+                    LocaleKeys.home_member_popular_title.tr(),
+                  HomeProductsKind.latest =>
+                    LocaleKeys.home_member_latest_title.tr(),
+                },
                 // Details are read on the branch the products came from.
                 storeDomain: state.storeDomain,
               ),

@@ -37,6 +37,16 @@ class CatalogStats extends Equatable {
   List<Object?> get props => [products, categories];
 }
 
+/// Which products fill the Home catalog carousel (PRD-022).
+enum HomeProductsKind {
+  /// Flagged `is_popular` by the backend.
+  popular,
+
+  /// Newest products (highest `id`), shown while the branch has no popular
+  /// product.
+  latest,
+}
+
 /// [image] is an asset path or an http(s) URL.
 class BrandLogo extends Equatable {
   const BrandLogo({required this.name, required this.image});

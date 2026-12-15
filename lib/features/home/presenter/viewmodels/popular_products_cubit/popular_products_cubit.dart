@@ -25,11 +25,20 @@ class PopularProductsCubit extends Cubit<PopularProductsState> {
       ),
     );
 
-    final (result, stats) = await (
+    var (result, stats) = await (
       getIt<GetPopularProductsUc>().call(storeDomain),
       getIt<GetCatalogStatsUc>().call(storeDomain),
     ).wait;
-    if (isClosed || state.storeDomain != storeDomain) return;
+    if (_isStale(storeDomain)) return;
+
+    // No popular product yet (not a failure): newest products instead
+    // (PRD-022).
+    var kind = HomeProductsKind.popular;
+    if (result.fold((_) => false, (items) => items.isEmpty)) {
+      result = await getIt<GetLatestProductsUc>().call(storeDomain);
+      if (_isStale(storeDomain)) return;
+      kind = HomeProductsKind.latest;
+    }
 
     // Totals failing keep the previous ones of this branch.
     final nextStats = stats.fold((_) => null, (s) => s);
@@ -38,8 +47,17 @@ class PopularProductsCubit extends Cubit<PopularProductsState> {
       (failure) =>
           emit(state.copyWith(status: Status.failed, stats: nextStats)),
       (items) => emit(
-        state.copyWith(status: Status.success, items: items, stats: nextStats),
+        state.copyWith(
+          status: Status.success,
+          items: items,
+          kind: kind,
+          stats: nextStats,
+        ),
       ),
     );
   }
+
+  /// Closed, or another branch was selected while loading.
+  bool _isStale(String storeDomain) =>
+      isClosed || state.storeDomain != storeDomain;
 }

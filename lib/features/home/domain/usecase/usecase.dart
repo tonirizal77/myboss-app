@@ -22,6 +22,18 @@ class GetPopularProductsUc extends UsecaseParams<List<CatalogPreview>, String> {
       _repository.getPopular(storeDomain);
 }
 
+/// Params: `url_id` of the selected branch. Newest products (fallback when
+/// the branch has no popular product).
+class GetLatestProductsUc extends UsecaseParams<List<CatalogPreview>, String> {
+  final PopularProductsRepo _repository;
+
+  GetLatestProductsUc(this._repository);
+
+  @override
+  ResultFuture<List<CatalogPreview>> call(String storeDomain) =>
+      _repository.getLatest(storeDomain);
+}
+
 /// Product / category totals of a branch (Home copy).
 class GetCatalogStatsUc extends UsecaseParams<CatalogStats, String> {
   final PopularProductsRepo _repository;

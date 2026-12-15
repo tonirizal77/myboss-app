@@ -14,6 +14,9 @@ abstract class PopularProductsRepo {
   /// [storeDomain] = `url_id` of the selected branch.
   ResultFuture<List<CatalogPreview>> getPopular(String storeDomain);
 
+  /// Newest products of the branch: fallback while it has no popular one.
+  ResultFuture<List<CatalogPreview>> getLatest(String storeDomain);
+
   /// Product and category totals of the branch.
   ResultFuture<CatalogStats> getStats(String storeDomain);
 }

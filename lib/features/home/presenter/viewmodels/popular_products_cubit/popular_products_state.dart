@@ -5,6 +5,7 @@ class PopularProductsState extends Equatable {
     this.status = Status.initial,
     this.storeDomain = '',
     this.items = const [],
+    this.kind = HomeProductsKind.popular,
     this.stats = const CatalogStats(),
   });
 
@@ -14,6 +15,9 @@ class PopularProductsState extends Equatable {
   final String storeDomain;
   final List<CatalogPreview> items;
 
+  /// Popular products, or the newest ones while the branch has none.
+  final HomeProductsKind kind;
+
   /// Product / category totals of the branch (Home copy).
   final CatalogStats stats;
 
@@ -21,14 +25,16 @@ class PopularProductsState extends Equatable {
     Status? status,
     String? storeDomain,
     List<CatalogPreview>? items,
+    HomeProductsKind? kind,
     CatalogStats? stats,
   }) => PopularProductsState(
     status: status ?? this.status,
     storeDomain: storeDomain ?? this.storeDomain,
     items: items ?? this.items,
+    kind: kind ?? this.kind,
     stats: stats ?? this.stats,
   );
 
   @override
-  List<Object?> get props => [status, storeDomain, items, stats];
+  List<Object?> get props => [status, storeDomain, items, kind, stats];
 }

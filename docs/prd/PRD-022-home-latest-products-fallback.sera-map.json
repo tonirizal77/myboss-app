@@ -1,0 +1,19 @@
+{
+  "prd": "PRD-022-home-latest-products-fallback.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "e57e2003-1a08-4f4e-93c3-9919e53c85e5",
+      "key": "MYB-768",
+      "name": "Produk terbaru di Home saat belum ada produk populer",
+      "tasks": [
+        {"id": "92feb679-a188-4c10-a8fe-970a36a95ff5", "key": "MYB-770", "title": "Repo + usecase produk terbaru (urut id menurun) dan fallback di PopularProductsCubit", "deadline": "2026-12-15"},
+        {"id": "28f86207-034a-4d4a-8356-a022347a3ab9", "key": "MYB-769", "title": "Judul carousel \"Our Latest Products\" + unit test fallback", "deadline": "2026-12-15"}
+      ]
+    }
+  ]
+}
