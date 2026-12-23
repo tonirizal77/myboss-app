@@ -1,0 +1,22 @@
+{
+  "prd": "PRD-023-prod-release-build-upload.md",
+  "project_gid": "65ea6511-c5e4-4397-adf0-64a03c9159c7",
+  "epic": {
+    "id": "732c49ed-57ee-4368-b922-702cf65fd529",
+    "key": "MYB-1"
+  },
+  "stories": [
+    {
+      "id": "ca735c8a-34a4-447f-9942-86bd579b01a7",
+      "key": "MYB-771",
+      "name": "APK prod release siap diuji QA",
+      "tasks": [
+        {"id": "bacf9c64-6225-47ef-a960-2343726551ea", "key": "MYB-776", "title": "Selaraskan versi pubspec.yaml ke 1.0.1+7 agar run flavor prod tidak kena INSTALL_FAILED_VERSION_DOWNGRADE", "deadline": "2026-12-23"},
+        {"id": "b50d4532-3db1-48f9-bc65-7cb2e1b30edf", "key": "MYB-775", "title": "Build APK prod release (flavor prod, signing keystore rilis)", "deadline": "2026-12-23"},
+        {"id": "5ee33aa5-824a-4f41-8efa-d9b900080c17", "key": "MYB-774", "title": "Verifikasi signing APK prod release dengan apksigner", "deadline": "2026-12-23"},
+        {"id": "d23127a6-69e3-4dab-b396-4858be988e62", "key": "MYB-773", "title": "Hapus komentar TODO signing di build.gradle.kts, commit dan push ke dev_myboss_v1", "deadline": "2026-12-23"},
+        {"id": "9fed9898-5abb-4296-861e-44167e62e4a3", "key": "MYB-772", "title": "Upload APK prod ke Versioning Sera-App (QA) dengan catatan flavor prod", "deadline": "2026-12-23"}
+      ]
+    }
+  ]
+}
